@@ -160,3 +160,25 @@ html[data-theme=dark].flat .sky .d,html[data-theme=dark].flat .sky .e{display:no
 @keyframes cl1{to{transform:translate3d(-1200px,0,0)}}
 @keyframes cl2{to{transform:translate3d(-900px,0,0)}}
 @media(prefers-reduced-motion:reduce){.sky .d,.sky .e{animation:none!important}}
+
+/* v13: laptop balance (smaller, centered hero) + ambient sky motion kept under reduced motion (slow, no flicker) */
+@media(min-width:900px){
+ html.flat .fhero{padding:120px 0 64px;text-align:center}
+ html.flat .wordmark{font-size:clamp(84px,11vw,150px);margin:0 0 20px}
+ html.flat .fhead{font-size:clamp(36px,4.2vw,60px)}
+ html[lang=ar].flat .fhead{font-size:clamp(32px,3.8vw,52px)}
+ html.flat .fhero .sub2{margin-left:auto;margin-right:auto;max-width:560px}
+ html.flat .fhero .eyebrow2{justify-content:center}
+ html.flat .fh{font-size:clamp(28px,3vw,38px)}
+ html.flat .fnum b{font-size:clamp(60px,7vw,92px)}
+ html.flat .fresult .bignum{font-size:clamp(70px,9vw,110px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme=light].flat .sky .e{animation:cl2 260s linear infinite!important}
+ html[data-theme=light].flat .sky .d{animation:cl1 150s linear infinite!important}
+ html[data-theme=dark].flat .sky .c{animation:tw2 14s ease-in-out infinite!important}
+ html[data-theme=dark].flat .sky .b{animation:tw1 10s ease-in-out infinite!important}
+ html[data-theme=dark].flat .sky .a{animation:tw1 12s ease-in-out infinite!important}
+ .sky i{transform:translate3d(0,var(--y,0px),0)!important}
+ html[data-theme=light].flat .sky .d,html[data-theme=light].flat .sky .e{transform:none!important}
+}
