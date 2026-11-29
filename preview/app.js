@@ -63,10 +63,11 @@ d.documentElement.classList.add('js');
   var lg=d.documentElement.classList.contains('longld');
   var hide=function(){if(ld.classList.contains('done'))return;ld.classList.add('done');setTimeout(function(){ld.remove()},650)};
   if(reduce&&!lg){hide();return}
-  var t0=Date.now(),mn=lg?1700:700;
+  var t0=Date.now(),mn=lg?1200:700;
+  if(lg&&history.scrollRestoration==='manual'){scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}
   addEventListener('load',function(){setTimeout(hide,Math.max(0,mn-(Date.now()-t0)))});
   if(!lg)['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
-  setTimeout(hide,lg?4000:1800)})();
+  setTimeout(hide,lg?3000:1800)})();
 /* in-page links: quick 0.4s ease-out glide (JS, cancelled by any wheel/touch/key), reveals shown at once */
 (function(){var anim=0,root=d.documentElement;
 function stop(){anim++;removeEventListener('wheel',stop);removeEventListener('touchstart',stop);removeEventListener('keydown',stop)}
