@@ -60,13 +60,13 @@ var d=document,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 d.documentElement.classList.add('js');
 /* loading screen */
 (function(){var ld=d.getElementById('loader');if(!ld)return;
+  var lg=d.documentElement.classList.contains('longld');
   var hide=function(){if(ld.classList.contains('done'))return;ld.classList.add('done');setTimeout(function(){ld.remove()},650)};
-  if(reduce){hide();return}
-  var t0=Date.now();
-  var mn=d.documentElement.classList.contains('fastld')?0:700;
+  if(reduce&&!lg){hide();return}
+  var t0=Date.now(),mn=lg?1700:700;
   addEventListener('load',function(){setTimeout(hide,Math.max(0,mn-(Date.now()-t0)))});
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
-  setTimeout(hide,1800)})();
+  setTimeout(hide,lg?4000:1800)})();
 /* stagger inside each group, not across the page */
 d.querySelectorAll('main').forEach(function(m){m.querySelectorAll('.r').forEach(function(e){
   var sib=[].filter.call(e.parentNode.children,function(c){return c.classList.contains('r')});
