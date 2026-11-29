@@ -12,7 +12,7 @@ function setLang(l){
   root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   d.querySelectorAll('[data-en]').forEach(function(e){var v=e.getAttribute('data-'+l);if(v!=null)e.innerHTML=v});
   d.querySelectorAll('[data-en-ph]').forEach(function(e){var v=e.getAttribute('data-'+l+'-ph');if(v!=null)e.placeholder=v});
-  d.title=l==='ar'?'KAVO | خالد عبد العزيز - إعلانات بتبيع':'KAVO | Khalid Abdelzizz - Performance Marketing';
+  d.title=l==='ar'?'KAVO · استوديو إعلانات أداء':'KAVO · Performance studio';
   try{localStorage.setItem('kavo-lang',l)}catch(e){}
 }
 if(root.lang==='ar')setLang('ar');
@@ -63,7 +63,8 @@ d.documentElement.classList.add('js');
   var hide=function(){if(ld.classList.contains('done'))return;ld.classList.add('done');setTimeout(function(){ld.remove()},650)};
   if(reduce){hide();return}
   var t0=Date.now();
-  addEventListener('load',function(){setTimeout(hide,Math.max(0,700-(Date.now()-t0)))});
+  var mn=d.documentElement.classList.contains('fastld')?0:700;
+  addEventListener('load',function(){setTimeout(hide,Math.max(0,mn-(Date.now()-t0)))});
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
   setTimeout(hide,1800)})();
 /* stagger inside each group, not across the page */
