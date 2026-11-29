@@ -65,8 +65,10 @@ d.documentElement.classList.add('js');
   if(reduce&&!lg){hide();return}
   var t0=Date.now(),mn=lg?1700:700;
   addEventListener('load',function(){setTimeout(hide,Math.max(0,mn-(Date.now()-t0)))});
-  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
+  if(!lg)['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
   setTimeout(hide,lg?4000:1800)})();
+/* in-page links: instant jump, no scroll animation, no reveal fade after the jump */
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;var r=d.documentElement;r.classList.add('jumping');setTimeout(function(){r.classList.remove('jumping')},900)},true);
 /* stagger inside each group, not across the page */
 d.querySelectorAll('main').forEach(function(m){m.querySelectorAll('.r').forEach(function(e){
   var sib=[].filter.call(e.parentNode.children,function(c){return c.classList.contains('r')});
@@ -418,5 +420,5 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){formO
 function go(){ready=true;upd()}
 setTimeout(go,2200);addEventListener('scroll',function(){if(!ready&&pageYOffset>60)go()},{passive:true});
 setInterval(function(){if(ready)upd()},800);
-a.addEventListener('click',function(e){e.preventDefault();f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+a.addEventListener('click',function(e){e.preventDefault();f.scrollIntoView({behavior:'auto',block:'center'})});
 })();
