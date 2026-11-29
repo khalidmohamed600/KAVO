@@ -63,7 +63,7 @@ d.documentElement.classList.add('js');
   var lg=d.documentElement.classList.contains('longld');
   var hide=function(){if(ld.classList.contains('done'))return;ld.classList.add('done');setTimeout(function(){ld.remove()},650)};
   if(reduce&&!lg){hide();return}
-  var t0=Date.now(),mn=lg?1200:700;
+  var t0=Date.now(),mn=lg?650:700;
   if(lg&&history.scrollRestoration==='manual'){scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}
   addEventListener('load',function(){setTimeout(hide,Math.max(0,mn-(Date.now()-t0)))});
   if(!lg)['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,hide,{once:true,passive:true})});
