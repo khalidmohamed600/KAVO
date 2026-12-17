@@ -666,6 +666,18 @@ html.flat.js body .foot__meta{display:flex;flex-direction:column;gap:5px;text-al
   html.flat.js body #services .phead h2,html.flat.js body #team .team__head h2,
   html.flat.js body #contact h2{transform:none !important}
 }
+</style><style id="preview-polish">
+/* stars belong to the hero: a matching scrim fades the particle layers out so no
+   particle ever sits behind section copy, labels, form fields or footer text */
+html[data-theme=dark] body .skyscrim{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;
+  z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 55% at 50% 108%,#0c1a45 0,rgba(12,26,69,0) 70%),linear-gradient(180deg,#01030a 0,#030715 55%,#050b20 100%)}
+@media(min-width:900px){
+  /* contact: close the dead band under the notes column before the footer rule */
+  html.flat.js body #contact{padding-bottom:58px}
+  html.flat.js body #contact .cmeta{margin-top:40px}
+  html.flat.js body #contact .cmeta li{padding:19px 0}
+}
 </style></head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"><i class="kc kc1"></i><i class="kc kc2"></i><i class="kc kc3"></i><i class="kc kc4"></i><i class="kc kc5"></i><i class="kc kc6"></i></i></div>
@@ -1221,6 +1233,26 @@ html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,2
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',function(){ stick(); onScroll(); },{passive:true});
   frame();
+})();
+</script><script id="preview-polish-js">
+(function(){
+  var sky=document.getElementById('sky'); if(!sky) return;
+  var s=document.createElement('div');
+  s.className='skyscrim'; s.id='skyscrim'; s.setAttribute('aria-hidden','true');
+  document.body.appendChild(s);
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var vh=window.innerHeight||800;
+    var p=(y-vh*0.7)/(vh*0.6);
+    p=p<0?0:(p>1?1:p);
+    s.style.opacity=p.toFixed(3);
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  upd();
 })();
 </script></body>
       </html>
