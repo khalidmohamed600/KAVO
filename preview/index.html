@@ -542,7 +542,130 @@ html.flat.js body #brands .bcue em{font-style:normal}
 @keyframes bcue{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @media(prefers-reduced-motion:reduce){html.flat.js body #brands .bcue span{animation:none}}
 </style>
-</head>
+<style id="preview-contact">
+/* ===== contact ===== */
+html.flat.js body #contact{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  column-gap:clamp(36px,6vw,104px);row-gap:0;align-items:start;padding:158px 0 104px}
+html.flat.js body #contact .lab{grid-column:1;display:block;margin:0 0 24px;font:400 12px/1 var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+html.flat.js body #contact .lab::before{content:"07";margin-right:10px;opacity:.72}
+html.flat.js body #contact .lab::after{content:none;display:none}
+html.flat.js body #contact h2{grid-column:1;margin:0 0 20px;padding:0;max-width:11ch;
+  font:500 clamp(40px,4.7vw,68px)/.96 var(--serif);letter-spacing:-.02em;text-transform:none}
+html.flat.js body #contact .lead{grid-column:1;max-width:36ch;margin:0;
+  font:400 clamp(15px,1.05vw,17px)/1.6 var(--sans);color:var(--mute)}
+html.flat.js body #contact .cmeta{grid-column:1;list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--b1)}
+html.flat.js body #contact .cmeta li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:baseline;
+  border-bottom:1px solid var(--b1);padding:15px 0}
+html.flat.js body #contact .cmeta b{font:400 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+html.flat.js body #contact .cmeta span{font:400 12.5px/1.55 var(--sans);color:var(--mute)}
+/* form: hairlines only, no box */
+html.flat.js body #contact #leadform{grid-column:2;grid-row:1 / span 4;margin:6px 0 0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;display:block}
+html.flat.js body #contact #leadform .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(18px,2.2vw,36px)}
+html.flat.js body #contact #leadform .fld{display:block;margin:0 0 26px;padding:0}
+html.flat.js body #contact #leadform .fld>span{display:block;margin:0 0 7px;
+  font:400 10px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+html.flat.js body #contact #leadform input,
+html.flat.js body #contact #leadform select,
+html.flat.js body #contact #leadform textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--b1);
+  border-radius:0;box-shadow:none;padding:7px 0 11px;font:400 15px/1.45 var(--sans);color:var(--ink);
+  transition:border-color var(--dur-ui) ease}
+html.flat.js body #contact #leadform textarea{min-height:78px;resize:vertical}
+html.flat.js body #contact #leadform select{padding-right:26px}
+html.flat.js body #contact #leadform input:focus,
+html.flat.js body #contact #leadform select:focus,
+html.flat.js body #contact #leadform textarea:focus{outline:none;border-bottom-color:var(--gold)}
+html.flat.js body #contact #leadform input::placeholder,
+html.flat.js body #contact #leadform textarea::placeholder{color:var(--mute);opacity:.62}
+html.flat.js body #contact #leadform .cf-turnstile{margin:20px 0 6px}
+html.flat.js body #contact #leadform .btn.solid.sendb,html.flat.js body #contact #leadform .sendb{border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important}
+html.flat.js body #contact #leadform .sendb{display:inline-flex;align-items:center;gap:14px;margin:14px 0 0;
+  padding:12px 0 11px;background:none;border:0;border-bottom:1px solid var(--gold);border-radius:0;box-shadow:none;
+  font:400 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);cursor:pointer;
+  transition:color var(--dur-ui) ease,border-color var(--dur-ui) ease}
+html.flat.js body #contact #leadform .sendb:hover{color:var(--ink);border-bottom-color:var(--ink)}
+html.flat.js body #contact #leadform .sendb i{width:26px;height:1px;background:currentColor;position:relative}
+html.flat.js body #contact #leadform .sendb i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;
+  border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+html.flat.js body #contact #leadform .sendb:focus{outline:none}
+html.flat.js body #contact #leadform .sendb:focus-visible{outline:1px solid var(--gold);outline-offset:7px}
+html.flat.js body #contact #leadform .fstat{margin:14px 0 0;font:400 12.5px/1.5 var(--sans);color:var(--gold)}
+html.flat.js body #contact #leadform .fnote{display:none}
+@media(max-width:900px){
+  html.flat.js body #contact{display:block;padding:126px 0 74px}
+  html.flat.js body #contact h2{max-width:none;font-size:clamp(38px,10.5vw,54px);margin:0 0 18px}
+  html.flat.js body #contact .lead{max-width:none;margin:0 0 30px}
+  html.flat.js body #contact .cmeta{margin:0 0 40px}
+  html.flat.js body #contact .cmeta li{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:14px 0}
+  html.flat.js body #contact #leadform{margin:0}
+  html.flat.js body #contact #leadform .frow{display:block}
+  html.flat.js body #contact #leadform .fld{margin:0 0 24px}
+}
+/* ===== footer ===== */
+html.flat.js body .foot{margin:0;padding:0;border-top:1px solid var(--b1);max-width:none;width:auto}
+html.flat.js body .foot__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(20px,3vw,44px);padding:32px clamp(20px,2.2vw,40px) 40px;max-width:1240px;margin:0 auto}
+html.flat.js body .foot__word{font:400 clamp(17px,1.35vw,21px)/1 var(--sans);letter-spacing:.34em;color:var(--ink)}
+html.flat.js body .foot__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2vw,28px)}
+html.flat.js body .foot__nav a{font:400 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mute);text-decoration:none;transition:color var(--dur-ui) ease}
+html.flat.js body .foot__nav a:hover{color:var(--gold)}
+html.flat.js body .foot__meta{display:flex;flex-direction:column;gap:5px;text-align:right;
+  font:400 11px/1.5 var(--sans);color:var(--mute)}
+@media(max-width:900px){
+  html.flat.js body .foot__in{grid-template-columns:1fr;gap:22px;padding:28px clamp(20px,5vw,40px) 132px}
+  html.flat.js body .foot__nav{justify-content:flex-start;gap:16px 20px}
+  html.flat.js body .foot__meta{text-align:left}
+}
+</style><style id="preview-mobile-motion">
+@media(max-width:900px){
+  /* hero tail: shorten the pinned stage and pull About up so no void sits between them */
+  html.flat.js body #home{height:168svh}
+  html.flat.js body #home .fwrap{justify-content:flex-end;padding-bottom:150px;overflow:hidden}
+  html.flat.js body #home .bnames{display:block !important;position:absolute;left:0;right:0;bottom:20px;
+    margin:0;padding:0 16px;white-space:nowrap;overflow:hidden;
+    font:400 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:.6;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  html.flat.js body #home .bnames .row{display:flex;align-items:center;gap:14px;width:max-content;animation:bnam 46s linear infinite}
+  html.flat.js body #home .bnames i{width:3px;height:3px;opacity:.55}
+  @media(prefers-reduced-motion:reduce){html.flat.js body #home .bnames .row{animation:none}}
+  html.flat.js body #home .cue{display:none !important}
+  html.flat.js body #about .bstick{padding-top:96px}
+  /* services: each service pins under the header, the next slides over it */
+  html.flat.js body #services .pbig{display:block;margin-top:30px}
+  html.flat.js body #services .psvc{position:sticky;top:calc(var(--stick,104px));display:block;
+    opacity:1;visibility:visible;border-top:0;padding:0 0 17svh;margin:0;
+    transform-origin:50% 0;will-change:transform,opacity}
+  html.flat.js body #services .psvc:last-child{padding-bottom:6svh}
+  html.flat.js body #services .psvc .pnum{display:block;margin:0 0 10px}
+  html.flat.js body #services .psvc li{opacity:1 !important;transform:none !important}
+  html.flat.js body #services .psvc h3{font-size:clamp(30px,9.6vw,44px)}
+  /* rows: number and name come in as the row reaches the viewport */
+  html.flat.js body #approach .steps li,
+  html.flat.js body #team .team__item{opacity:0;transform:translateY(24px);
+    transition:opacity .55s var(--ease),transform .7s var(--ease)}
+  html.flat.js body #approach .steps li b,
+  html.flat.js body #team .team__name{display:inline-block;opacity:0;transform:translateY(12px);
+    transition:opacity .5s var(--ease) .08s,transform .6s var(--ease) .08s}
+  html.flat.js body #approach .steps li.m-in,
+  html.flat.js body #team .team__item.m-in{opacity:1;transform:none}
+  html.flat.js body #approach .steps li.m-in b,
+  html.flat.js body #team .team__item.m-in .team__name{opacity:1;transform:none}
+  /* headings: scroll-linked rise, set by JS */
+  html.flat.js body #about h2,html.flat.js body #brands h2,html.flat.js body #approach h2,
+  html.flat.js body #services .phead h2,html.flat.js body #team .team__head h2,
+  html.flat.js body #contact h2{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+  html.flat.js body #approach .steps li,html.flat.js body #team .team__item,
+  html.flat.js body #approach .steps li b,html.flat.js body #team .team__name{opacity:1 !important;transform:none !important}
+  html.flat.js body #about h2,html.flat.js body #brands h2,html.flat.js body #approach h2,
+  html.flat.js body #services .phead h2,html.flat.js body #team .team__head h2,
+  html.flat.js body #contact h2{transform:none !important}
+}
+</style></head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"><i class="kc kc1"></i><i class="kc kc2"></i><i class="kc kc3"></i><i class="kc kc4"></i><i class="kc kc5"></i><i class="kc kc6"></i></i></div>
 
@@ -804,6 +927,11 @@ html.flat.js body #brands .bcue em{font-style:normal}
   <p class="lab r" data-en="Contact" data-ar="كلمنا">Contact</p>
   <h2 class="r" data-en="Have a brand to grow?" data-ar="عندك براند وعايز تكبّره؟">Have a brand to grow?</h2>
   <p class="lead r" data-en="Fill the form and your brief lands in our chat instantly." data-ar="املا الفورم وتفاصيلك هتوصلنا في ثانية.">Fill the form and your brief lands in our chat instantly.</p>
+  <ul class="cmeta">
+    <li><b data-en="Reply" data-ar="الرد">Reply</b><span data-en="We reply on the WhatsApp number you wrote." data-ar="هنتواصل معاك على رقم الواتساب اللي كتبته.">We reply on the WhatsApp number you wrote.</span></li>
+    <li><b data-en="Privacy" data-ar="الخصوصية">Privacy</b><span data-en="Your details are used by KAVO only to reply to you, and they go straight to the team's private chat. Please do not include passwords or private campaign figures." data-ar="KAVO بيستخدم بياناتك بس عشان يرد عليك، وبتوصل على طول لشات الفريق الخاص. من فضلك متكتبش باسوردات أو أرقام حملات خاصة.">Your details are used by KAVO only to reply to you, and they go straight to the team's private chat. Please do not include passwords or private campaign figures.</span></li>
+    <li><b data-en="Figures" data-ar="الأرقام">Figures</b><span data-en="Campaign figures are shared in a private meeting." data-ar="أرقام الحملات بنوريها في لقاء خاص.">Campaign figures are shared in a private meeting.</span></li>
+  </ul>
   <form class="leadform r" id="leadform" method="POST" action="https://kavo-leads.adhmstarrrr.workers.dev/">
     <div class="frow">
       <label class="fld"><span data-en="Your name" data-ar="اسمك">Your name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
@@ -826,12 +954,14 @@ html.flat.js body #brands .bcue em{font-style:normal}
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGTd2shk2-FLBPay" data-theme="auto"></div>
     <button class="btn solid sendb" type="submit"><span data-en="Send the brief" data-ar="ابعت التفاصيل">Send the brief</span><i></i></button>
     <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
-    <p class="fnote" data-en="We will reply on the WhatsApp number you wrote." data-ar="هنتواصل معاك على رقم الواتساب اللي كتبته.">We will reply on the WhatsApp number you wrote.</p>
-    <p class="fnote" data-en="Your details are used by KAVO only to reply to you, and they go straight to the team's private chat. Please do not include passwords or private campaign figures." data-ar="KAVO بيستخدم بياناتك بس عشان يرد عليك، وبتوصل على طول لشات الفريق الخاص. من فضلك متكتبش باسوردات أو أرقام حملات خاصة.">Your details are used by KAVO only to reply to you, and they go straight to the team's private chat. Please do not include passwords or private campaign figures.</p>
   </form>
 </section>
 </main>
-<footer class="foot"><span>KAVO</span><span data-en="© 2026 KAVO. All rights reserved." data-ar="© 2026 KAVO. كل الحقوق محفوظة.">© 2026 KAVO. All rights reserved.</span><span data-en="Campaign figures are shared in a private meeting." data-ar="أرقام الحملات بنوريها في لقاء خاص.">Campaign figures are shared in a private meeting.</span></footer>
+<footer class="foot"><div class="foot__in">
+  <span class="foot__word">KAVO</span>
+  <nav class="foot__nav" aria-label="Footer"><a href="#about" data-en="About" data-ar="إحنا">About</a><a href="#brands" data-en="Brands" data-ar="البراندات">Brands</a><a href="#approach" data-en="Approach" data-ar="طريقتنا">Approach</a><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a><a href="#team" data-en="Team" data-ar="الفريق">Team</a><a href="#contact" data-en="Contact" data-ar="كلمنا">Contact</a></nav>
+  <span class="foot__meta"><span data-en="© 2026 KAVO. All rights reserved." data-ar="© 2026 KAVO. كل الحقوق محفوظة.">© 2026 KAVO. All rights reserved.</span><span data-en="Campaign figures are shared in a private meeting." data-ar="أرقام الحملات بنوريها في لقاء خاص.">Campaign figures are shared in a private meeting.</span></span>
+</div></footer>
 <script>(function(){var t=document.documentElement.getAttribute("data-theme"),e=document.querySelector(".cf-turnstile");if(e)e.setAttribute("data-theme",t==="dark"?"dark":(t==="light"?"light":"auto"))})()</script>
 
 <script src="/KAVO/kavo.js?v=67" defer></script>
@@ -1042,5 +1172,54 @@ html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,2
   setIdx(0); upd();
 })();
 </script>
-</body>
-                                                                                                                                                                                      </html>
+<script id="preview-mobile-motion-js">
+(function(){
+  var mq=window.matchMedia('(max-width:900px)');
+  if(!mq.matches) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hdr=document.querySelector('header, .top, nav');
+  function stick(){
+    var h=0; var cand=[document.querySelector('.top'),document.querySelector('header'),document.querySelector('.nav')];
+    for(var i=0;i<cand.length;i++){ if(cand[i]){ var r=cand[i].getBoundingClientRect(); if(r.height>h&&r.top<80) h=r.height; } }
+    document.documentElement.style.setProperty('--stick',(Math.round(h)||96)+'px');
+  }
+  stick();
+  var cards=[].slice.call(document.querySelectorAll('#services .psvc'));
+  var heads=[].slice.call(document.querySelectorAll('#about h2,#brands h2,#approach h2,#services .phead h2,#team .team__head h2,#contact h2'));
+  var rows=[].slice.call(document.querySelectorAll('#approach .steps li,#team .team__item'));
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var vh=window.innerHeight||800;
+    var stickTop=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick'))||96;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], n=cards[i+1];
+      if(!n) continue;
+      var rn=n.getBoundingClientRect();
+      var h=c.offsetHeight||1;
+      var p=(stickTop-rn.top)/(h*0.9);
+      p=p<0?0:(p>1?1:p);
+      c.style.transform='scale('+(1-0.055*p).toFixed(3)+')';
+      c.style.opacity=(1-p*0.92).toFixed(3);
+    }
+    if(!reduce){
+      for(var j=0;j<heads.length;j++){
+        var el=heads[j], r=el.getBoundingClientRect();
+        var t=(vh-r.top)/(vh*0.62); t=t<0?0:(t>1?1:t);
+        el.style.transform='translate3d(0,'+((1-t)*20).toFixed(1)+'px,0)';
+      }
+    }
+    if(rows.length){
+      for(var k=0;k<rows.length;k++){
+        var rr=rows[k].getBoundingClientRect();
+        if(rr.top<vh*0.86&&rr.bottom>0) rows[k].classList.add('m-in');
+      }
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ stick(); onScroll(); },{passive:true});
+  frame();
+})();
+</script></body>
+      </html>
