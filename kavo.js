@@ -437,13 +437,16 @@ setTimeout(function(){d.querySelectorAll('.rv:not(.rv-in)').forEach(function(e){
 addEventListener('pagehide',function(){io.disconnect()});
 })();
 
-/* floating CTA: appears early, hides when the form is on screen */
-(function(){var d=document,c=d.getElementById('cta'),f=d.getElementById('leadform');if(!c||!f)return;
-var a=c.querySelector('a'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,formOn=false,ready=false,t=0;
-function upd(){var on=ready&&!formOn&&!d.getElementById('loader');c.classList.toggle('show',on);c.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){formOn=es[0].isIntersecting;upd()},{threshold:0,rootMargin:'0px 0px -12% 0px'}).observe(f)}
+/* floating CTA: appears early, hides as soon as the contact/form section is in view (and stays hidden past it) */
+(function(){var d=document,c=d.getElementById('cta');if(!c)return;
+var t=d.getElementById('contact')||d.getElementById('leadform');if(!t)return;
+var a=c.querySelector('a'),atEnd=false,ready=false,queued=false;
+function measure(){var r=t.getBoundingClientRect();atEnd=r.top<innerHeight-8}
+function upd(){if(!ready)return;measure();var on=!atEnd&&!d.getElementById('loader');c.classList.toggle('show',on);c.setAttribute('aria-hidden',on?'false':'true');if(a)a.tabIndex=on?0:-1}
+function kick(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;upd()})}
 function go(){ready=true;upd()}
-setTimeout(go,2200);addEventListener('scroll',function(){if(!ready&&pageYOffset>60)go()},{passive:true});
-setInterval(function(){if(ready)upd()},800);
-a.addEventListener('click',function(e){e.preventDefault();var r=f.getBoundingClientRect();window.__glide(r.top+(window.pageYOffset||0)-(innerHeight-r.height)/2,400)});
+setTimeout(go,2200);setInterval(function(){if(ready)upd()},800);
+addEventListener('scroll',function(){if(!ready&&pageYOffset>60)go();kick()},{passive:true});
+addEventListener('resize',kick);
+if(a)a.addEventListener('click',function(e){e.preventDefault();var y=t.getBoundingClientRect().top+(window.pageYOffset||0)-24;window.__glide(y,400)});
 })();
