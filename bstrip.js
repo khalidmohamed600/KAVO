@@ -78,12 +78,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){try{
 if(!document.getElementById('brand-mark-fix')){
 var st=document.createElement('style');st.id='brand-mark-fix';
-st.textContent="html.flat.js body #brands .brow .bmark{color:#14213D!important}html[data-theme=dark] body #brands .brow .bmark{color:#14213D!important}html.flat.js body #brands .brow .bmark img{width:70%;height:70%}";
+st.textContent="html.flat.js body #brands .brow .bmark{color:#14213D!important;border-color:rgba(20,33,61,.12)!important}html[data-theme=dark] body #brands .brow .bmark{background:#fff!important;color:#14213D!important;border-color:rgba(20,33,61,.12)!important}html.flat.js body #brands .brow .bmark img{width:63%;height:63%}";
 (document.head||document.documentElement).appendChild(st);}
-var SZ={'Logo Drip':70,'Remo Dessert':76,'Cavelle':90,'Sugar Rush':94};
+var SZ={'Logo Drip':63,'Remo Dessert':68,'Cavelle':88,'Sugar Rush':94};
 function run(){var cards=document.querySelectorAll('#brands .bcard');
 for(var i=0;i<cards.length;i++){var c=cards[i];var im=c.querySelector('.bmark img');if(!im)continue;
-var nm=c.querySelector('.bnm');var name=nm?(nm.textContent||''):'';var v=70;
+var nm=c.querySelector('.bnm');var name=nm?(nm.textContent||''):'';var v=63;
 for(var k in SZ){if(name.indexOf(k)>-1){v=SZ[k];break;}}
 im.style.width=v+'%';im.style.height=v+'%';}}
 run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
