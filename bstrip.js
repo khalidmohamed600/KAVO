@@ -73,3 +73,18 @@ else if(!src){m.setAttribute('data-mark','letter');}}
 run();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
 }catch(e){}})();
+
+/* Brand mark contrast pass: readable initials in both themes, logos sized to the plate */
+(function(){try{
+if(!document.getElementById('brand-mark-fix')){
+var st=document.createElement('style');st.id='brand-mark-fix';
+st.textContent="html.flat.js body #brands .brow .bmark{color:#14213D!important}html[data-theme=dark] body #brands .brow .bmark{color:#14213D!important}html.flat.js body #brands .brow .bmark img{width:70%;height:70%}";
+(document.head||document.documentElement).appendChild(st);}
+var SZ={'Logo Drip':70,'Remo Dessert':76,'Cavelle':90,'Sugar Rush':94};
+function run(){var cards=document.querySelectorAll('#brands .bcard');
+for(var i=0;i<cards.length;i++){var c=cards[i];var im=c.querySelector('.bmark img');if(!im)continue;
+var nm=c.querySelector('.bnm');var name=nm?(nm.textContent||''):'';var v=70;
+for(var k in SZ){if(name.indexOf(k)>-1){v=SZ[k];break;}}
+im.style.width=v+'%';im.style.height=v+'%';}}
+run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
+}catch(e){}})();
