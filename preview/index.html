@@ -1152,7 +1152,7 @@ html.flat body .lang:active{transform:scale(.975)}
       </article>
       <article class="bcard">
         <span class="bn">05</span>
-        <span class="bmark" aria-hidden="true">A</span>
+        <span class="bmark mk" aria-hidden="true"><img src="assets/amira-clinic.png" alt="" width="720" height="720" loading="lazy" decoding="async"></span>
         <h3 class="bnm">Amira Clinic</h3>
         <p class="btg" data-en="Laser and cosmetic clinics · Meta messaging campaigns" data-ar="عيادات ليزر وتجميل · حملات رسائل على ميتا">Laser and cosmetic clinics · Meta messaging campaigns</p>
         <p class="bds" data-en="Amira Clinic offers laser and cosmetic treatments. KAVO runs Meta messaging campaigns that bring in conversations from people interested in the treatments." data-ar="عيادة أميرة بتقدم ليزر وتجميل. KAVO بيشغّل لها حملات رسائل على ميتا بتجيب محادثات من ناس مهتمة بالخدمات.">Amira Clinic offers laser and cosmetic treatments. KAVO runs Meta messaging campaigns that bring in conversations from people interested in the treatments.</p>
@@ -1421,6 +1421,11 @@ html[data-theme=light].flat .sky .kc5{animation-duration:320s;animation-delay:-2
 }
 html[data-theme=light].flat .wordmark::before{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 26px rgba(214,228,248,.55)!important}
 html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,255,.8),0 0 38px rgba(212,226,247,.45)!important}
+
+/* brand mark with a real logo on a white plate */
+.bmark.mk{padding:0;background:#fff;border-color:rgba(198,161,91,.38);overflow:hidden}
+.bmark.mk img{width:64%;height:64%;object-fit:contain;display:block;margin:0 auto}
+@media (max-width:560px){.bmark.mk img{width:66%;height:66%}}
 </style>
 <script id="preview-motion-js">
 (function(){
