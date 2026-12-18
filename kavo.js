@@ -180,7 +180,7 @@ f.addEventListener('submit',function(e){
   var token='';try{token=(f.querySelector('[name=cf-turnstile-response]')||{}).value||''}catch(e){}
   var wa=waNorm(els['whatsapp'].value);
   var data={name:els['name'].value.trim(),brand:els['brand'].value.trim(),whatsapp:wa,product:els['product'].value.trim(),budget:els['budget'].value,goal:els['goal'].value.trim(),turnstile:token};
-  if(!data.name||!data.brand||!data.whatsapp){stat.className='fstat err';stat.textContent=T.req[L()];return}
+  if(!data.name||!data.brand){stat.className='fstat err';stat.textContent=T.req[L()];return}
   if(!waOk(wa)){stat.className='fstat err';stat.textContent=T.num[L()];try{els['whatsapp'].focus()}catch(x){}return}
   btn.disabled=true;stat.className='fstat';stat.textContent=T.sending[L()];
   function done(){btn.disabled=false;try{if(window.turnstile)window.turnstile.reset()}catch(x){}}
