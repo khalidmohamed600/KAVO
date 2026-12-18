@@ -38,5 +38,5 @@
    phone footer on its original single-column stack (added with the footer icon). */
 (function(){try{var s=document.createElement('style');s.id='foot-soc-fix';
 s.textContent='@media(min-width:761px){html.flat.js body footer .foot__in{grid-template-columns:auto minmax(0,1fr) auto auto}}'
-+'@media(max-width:760px){html.flat.js body footer .foot__soc{justify-self:center;margin-top:2px}}';
++'@media(max-width:760px){html.flat.js body footer .foot__in{grid-template-columns:1fr}html.flat.js body footer .foot__soc{justify-self:center;margin-top:2px}}';
 (document.head||document.documentElement).appendChild(s);}catch(e){}})();
