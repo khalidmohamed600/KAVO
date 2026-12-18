@@ -160,14 +160,28 @@ requestAnimationFrame(frame);
 var f=document.getElementById('leadform');if(!f)return;
 var stat=document.getElementById('fstat'),btn=f.querySelector('.sendb'),els=f.elements;
 var ENDPOINT='https://kavo-leads.adhmstarrrr.workers.dev';
-var T={verify:{en:'Please tick "Verify you are human" above the button, then send again.',ar:'علّم على "Verify you are human" فوق الزرار وبعدين ابعت تاني.'},sending:{en:'Sending...',ar:'بنبعت...'},ok:{en:'Got it, your brief reached us. We will get back to you shortly.',ar:'تمام، تفاصيلك وصلتنا. هنرد عليك في أقرب وقت.'},err:{en:'Could not send. Please try again in a moment.',ar:'حصلت مشكلة وانت بتبعت. جرّب تاني كمان شوية.'},num:{en:'Please check your WhatsApp number: digits only, with country code.',ar:'راجع رقم الواتساب: أرقام بس ومعاها كود الدولة.'},req:{en:'Please fill your name, brand and WhatsApp number.',ar:'اكتب اسمك واسم البراند ورقم الواتساب.'}};
+var T={verify:{en:'Please tick "Verify you are human" above the button, then send again.',ar:'علّم على "Verify you are human" فوق الزرار وبعدين ابعت تاني.'},sending:{en:'Sending...',ar:'بنبعت...'},ok:{en:'Got it, your brief reached us. We will get back to you shortly.',ar:'تمام، تفاصيلك وصلتنا. هنرد عليك في أقرب وقت.'},err:{en:'Could not send. Please try again in a moment.',ar:'حصلت مشكلة وانت بتبعت. جرّب تاني كمان شوية.'},num:{en:'Please check your WhatsApp number.',ar:'راجع رقم الواتساب.'},req:{en:'Please fill your name, brand and WhatsApp number.',ar:'اكتب اسمك واسم البراند ورقم الواتساب.'}};
 function L(){return document.documentElement.lang==='ar'?'ar':'en'}
+/* accept the number the way people type it: spaces, dashes, +20, 0020, a leading 0, or no country code */
+var WA_MAP={'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u06F0':'0','\u06F1':'1','\u06F2':'2','\u06F3':'3','\u06F4':'4','\u06F5':'5','\u06F6':'6','\u06F7':'7','\u06F8':'8','\u06F9':'9'};
+function waNorm(v){var s=String(v==null?'':v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,function(c){return WA_MAP[c]||''});
+  var plus=/^\s*\+/.test(s),d=s.replace(/[^0-9]/g,'');if(!d)return '';
+  if(plus)d=d.replace(/^0+/,'');else if(d.slice(0,2)==='00')d=d.slice(2);
+  if(d.slice(0,2)==='20'&&d.length>4)d='20'+d.slice(2).replace(/^0+/,'');
+  else if(d.charAt(0)==='0')d='20'+d.slice(1);
+  else if(d.length===10&&d.charAt(0)==='1')d='20'+d;
+  return d}
+function waOk(d){return d.length>=9&&d.length<=15}
+try{els['whatsapp'].removeAttribute('pattern')}catch(x){}
+els['whatsapp'].addEventListener('blur',function(){var v=waNorm(this.value);if(v&&waOk(v))this.value=v});
 f.addEventListener('submit',function(e){
   e.preventDefault();
   if(els['company2'].value)return;
   var token='';try{token=(f.querySelector('[name=cf-turnstile-response]')||{}).value||''}catch(e){}
-  var data={name:els['name'].value.trim(),brand:els['brand'].value.trim(),whatsapp:els['whatsapp'].value.trim(),product:els['product'].value.trim(),budget:els['budget'].value,goal:els['goal'].value.trim(),turnstile:token};
+  var wa=waNorm(els['whatsapp'].value);
+  var data={name:els['name'].value.trim(),brand:els['brand'].value.trim(),whatsapp:wa,product:els['product'].value.trim(),budget:els['budget'].value,goal:els['goal'].value.trim(),turnstile:token};
   if(!data.name||!data.brand||!data.whatsapp){stat.className='fstat err';stat.textContent=T.req[L()];return}
+  if(!waOk(wa)){stat.className='fstat err';stat.textContent=T.num[L()];try{els['whatsapp'].focus()}catch(x){}return}
   btn.disabled=true;stat.className='fstat';stat.textContent=T.sending[L()];
   function done(){btn.disabled=false;try{if(window.turnstile)window.turnstile.reset()}catch(x){}}
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
