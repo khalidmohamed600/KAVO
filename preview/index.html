@@ -685,7 +685,77 @@ html[data-theme=dark] body .skyscrim{position:fixed;left:0;top:0;width:100%;heig
 /* v59: in Arabic the hero scroll cue sat on top of the copy, so it is hidden there (the hero keeps its CTA and the corner arrow) */
 html[dir=rtl] body .fhero .cue{display:none!important}
 </style>
-</head>
+<style id="v60-polish">/* ===== v59 · identity + composition pass ===== */
+
+/* --- logo: the real wordmark, not letterspaced type --- */
+html body .top .logo{display:inline-flex;align-items:center;letter-spacing:0;text-indent:0;font-size:0}
+html body .top .logo svg{display:block;height:17px;width:auto;fill:currentColor;color:var(--ink)}
+@media(min-width:901px){html body .top .logo svg{height:19px}}
+
+/* --- hero: less dead air, more presence --- */
+html.flat.js body .fhero{height:150svh}
+html body .fhero .fhead{font-size:clamp(54px,6.4vw,100px);line-height:.9;letter-spacing:-.015em}
+html body .fhero .sub2{max-width:52ch;font-size:16px;opacity:.94}
+html.flat.js body .fhero .fwrap{padding-bottom:calc(var(--g) + 46px)}
+@media(max-width:900px){
+  html.flat.js body .fhero{height:114svh}
+  html body .fhero .fwrap{justify-content:flex-end;padding:104px var(--g) calc(var(--g) + 92px);gap:14px}
+  html body .fhero .fhead{font-size:clamp(44px,12.4vw,62px);line-height:.9}
+  html body .fhero .sub2{font-size:14.5px;line-height:1.6;opacity:.95;max-width:none}
+  html body .fhero .bnames{display:block;margin-top:20px}
+}
+
+/* --- brands: readable names, denser track --- */
+html body #brands .bnm{color:var(--ink)}
+html body #brands .bcard.on .bnm{color:var(--gold)}
+@media(min-width:901px){
+  html.flat.js body #brands{height:420svh}
+  html.flat.js body #brands .btrack{gap:5vw;padding-left:8vw}
+  html.flat.js body #brands .bcard{flex:0 0 38vw;max-width:38vw;opacity:.42}
+  html.flat.js body #brands .bcard.on{opacity:1}
+  html.flat.js body #brands .bnm{font-size:clamp(38px,4.2vw,72px)}
+}
+@media(max-width:900px){
+  html.flat.js body #brands .bcard{flex:0 0 82vw;max-width:82vw;background:var(--bg2);border:1px solid var(--b1);padding:20px 18px}
+  html.flat.js body #brands .bnm{font-size:clamp(30px,8.6vw,40px);margin-top:14px}
+  html.flat.js body #brands .bds{font-size:13px;line-height:1.6}
+}
+
+/* --- about: split the pinned void --- */
+@media(min-width:901px){
+  html.flat.js body #about{height:210svh}
+  html.flat.js body #about .bstick{justify-content:center;padding-bottom:0}
+}
+
+/* --- contrast --- */
+html[data-theme=light] body{--mute:#3A4560}
+
+/* --- services: kill the yellow smudge, keep a whisper of warmth --- */
+html.flat.js body #services .pglow{background:radial-gradient(30% 22% at 32% 46%,rgba(198,161,91,.055) 0,rgba(198,161,91,.015) 48%,rgba(198,161,91,0) 72%)!important}
+
+/* --- brands: the monogram tile reads as template; the name carries the card --- */
+html.flat.js body #brands .bmark{display:none!important}
+html.flat.js body #brands .brow1{justify-content:flex-start!important}
+html.flat.js body #brands .bnm{margin-top:12px!important}
+html.flat.js body #brands .bcard{border-left-color:rgba(198,161,91,.28)!important}
+
+/* --- services head: match the brands head rhythm --- */
+html.flat.js body #services .phead h2{letter-spacing:-.022em}
+
+/* --- Arabic / RTL: the file sets dir but has almost no direction-aware layout --- */
+html[lang=ar] body .lab,html[lang=ar] body .btg,html[lang=ar] body .eyebrow2,
+html[lang=ar] body .akick,html[lang=ar] body .albl,html[lang=ar] body .name,
+html[lang=ar] body .pill2,html[lang=ar] body .display,html[lang=ar] body .team__name,
+html[lang=ar] body .bcount,html[lang=ar] body .mono{letter-spacing:0!important}
+html[lang=ar] body .fhero .fhead{font-size:clamp(38px,10.5vw,60px)!important;line-height:1.12!important;letter-spacing:0!important}
+@media(min-width:901px){html[lang=ar] body .fhero .fhead{font-size:clamp(44px,5.6vw,86px)!important;line-height:1.06!important}}
+html[lang=ar] body .fhero .sub2{font-size:15px!important;line-height:1.75!important;max-width:46ch!important}
+html[lang=ar] body .fhero{left:auto!important;right:50%!important;transform:translateX(50%)!important}
+@media(max-width:900px){html[lang=ar] body .fhero .sub2{max-width:100%!important}html[lang=ar] body .fhero .fhead{max-width:100%!important}}
+html[lang=ar] body #brands .bcard{border-left:0!important;border-inline-start:1px solid rgba(198,161,91,.28)!important}
+html[lang=ar] body #brands .bmeta{text-align:end!important}
+html[lang=ar] body #brands .bline i{inset-inline-start:0!important;inset-inline-end:auto!important}
+</style></head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"><i class="kc kc1"></i><i class="kc kc2"></i><i class="kc kc3"></i><i class="kc kc4"></i><i class="kc kc5"></i><i class="kc kc6"></i></i></div>
 
@@ -695,7 +765,7 @@ html[dir=rtl] body .fhero .cue{display:none!important}
 
 
 <header class="top">
-  <a class="logo" href="#home" aria-label="KAVO">KAVO</a>
+  <a class="logo" href="#home" aria-label="KAVO"><svg viewBox="0 0 900 200" role="img" aria-label="KAVO" focusable="false"><g fill="currentColor"><path d="M0 0h43v200H0z"/><path d="M154 0h56L85 101H29z"/><path d="M59 101h58l108 99H167z"/><path d="M351 0 482 200h-51l-84-124-83 124h-51z"/><path d="M411 0h50l84 126L629 0h50L545 200z"/><ellipse cx="777" cy="100" rx="101" ry="78" fill="none" stroke="currentColor" stroke-width="44"/></g></svg></a>
   <nav aria-label="Sections">
     <a href="#about" data-en="About" data-ar="عننا">About</a>
     <a href="#brands" data-en="Brands" data-ar="البراندات">Brands</a>
