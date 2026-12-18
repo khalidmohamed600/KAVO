@@ -261,9 +261,7 @@ html body .fhero .cue i{display:block;width:1px;height:18px;background:var(--gol
   html body .fhero .cue{display:none}
 }
 
-/* loader counter */
-.loader .lnum{position:absolute;bottom:clamp(24px,6vh,56px);inset-inline-end:clamp(18px,4vw,44px);
-  font:500 11px/1 var(--sans);letter-spacing:.22em;color:var(--gold);direction:ltr;font-variant-numeric:tabular-nums}
+
 /* section rail */
 .srail{position:fixed;z-index:40;inset-inline-end:clamp(8px,1.2vw,20px);top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;gap:11px;align-items:flex-end}
@@ -593,6 +591,7 @@ html.flat.js body #contact #leadform .sendb i::after{content:"";position:absolut
   border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 html.flat.js body #contact #leadform .sendb:focus{outline:none}
 html.flat.js body #contact #leadform .sendb:focus-visible{outline:1px solid var(--gold);outline-offset:7px}
+html.flat.js body #contact #leadform .fstat:empty{margin:0;padding:0;height:0;line-height:0}
 html.flat.js body #contact #leadform .fstat{margin:14px 0 0;font:400 12.5px/1.5 var(--sans);color:var(--gold)}
 html.flat.js body #contact #leadform .fnote{display:none}
 @media(max-width:900px){
@@ -755,6 +754,52 @@ html[lang=ar] body .fhero{left:auto!important;right:50%!important;transform:tran
 html[lang=ar] body #brands .bcard{border-left:0!important;border-inline-start:1px solid rgba(198,161,91,.28)!important}
 html[lang=ar] body #brands .bmeta{text-align:end!important}
 html[lang=ar] body #brands .bline i{inset-inline-start:0!important;inset-inline-end:auto!important}
+</style><style id="v60-tight">
+/* v60 — phone: the hero hugs its copy, the bottom block closes up, and the loader is the wordmark */
+html body .loader{gap:0;overflow:hidden}
+html body .loader::before{content:"";position:absolute;left:50%;top:50%;width:min(78vmin,520px);height:min(78vmin,520px);
+  margin:-39vmin 0 0 -39vmin;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(201,162,39,.18) 0,rgba(59,99,255,.10) 42%,rgba(0,0,0,0) 68%);
+  opacity:0;animation:lhalo .7s ease .04s forwards}
+@keyframes lhalo{to{opacity:1}}
+html body .loader .lmarkwrap{display:block;width:min(56vw,238px);opacity:0;transform:translateY(9px) scale(.985);
+  animation:lmark .52s cubic-bezier(.2,.7,.2,1) .03s forwards}
+html body .loader .lmarkwrap svg{display:block;width:100%;height:auto;fill:currentColor;color:#F7EBC6;
+  filter:drop-shadow(0 0 12px rgba(201,162,39,.55)) drop-shadow(0 0 38px rgba(90,130,255,.38))}
+@keyframes lmark{to{opacity:1;transform:none}}
+html body .loader .lbar{margin-top:24px;width:min(148px,42vw);height:1px;border-radius:0;
+  background:rgba(160,185,255,.16);box-shadow:none}
+html body .loader .lbar i{background:linear-gradient(90deg,#3b63ff,#9bb6ff 55%,#ecd089);box-shadow:0 0 10px rgba(155,182,255,.75)}
+@media(prefers-reduced-motion:reduce){
+  html body .loader .lmarkwrap{animation:none;opacity:1;transform:none}
+  html body .loader::before{animation:none;opacity:1}
+}
+/* the send line: label and arrow on one baseline, arrow drawn straight */
+html.flat.js body #contact #leadform .btn.solid.sendb,html.flat.js body #contact #leadform .sendb{gap:15px;margin:18px 0 0;padding:9px 0 11px;
+  border-bottom:1px solid rgba(198,161,91,.45)!important}
+html.flat.js body #contact #leadform .sendb i{transform:none!important;width:34px;height:1px;background:currentColor;
+  position:relative;transition:width .25s var(--ease)}
+html.flat.js body #contact #leadform .sendb i::after{content:"";position:absolute;top:50%;right:0;width:6px;height:6px;
+  margin-top:-3px;border:0;border-top:1px solid currentColor;border-right:1px solid currentColor;
+  transform:rotate(45deg)}
+html[dir=rtl] body #contact #leadform .sendb i::after{right:auto;left:0;transform:rotate(-135deg)}
+html.flat.js body #contact #leadform .sendb:hover i,html.flat.js body #contact #leadform .sendb:focus-visible i{width:44px}
+@media(max-width:900px){
+  /* hero: the pinned stage is gone, so the section is only as tall as its copy */
+  html.flat.js body #home{height:auto}
+  html.flat.js body #home .fwrap{position:relative;height:auto;min-height:0;justify-content:flex-start;
+    padding:calc(var(--hdr,122px) + 22px) var(--g) clamp(22px,3.4svh,32px);overflow:hidden}
+  html.flat.js body #home .bnames{position:static;order:4;margin:14px 0 0;padding:0}
+  html.flat.js body #about .bstick{padding-top:46px}
+  /* bottom: send line and footer close up */
+  html.flat.js body #contact{padding-bottom:24px}
+  html.flat.js body .foot__in{gap:16px;padding:18px clamp(20px,5vw,40px) 26px}
+}
+@media(max-width:760px){
+  html.flat.js body{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+}
+/* Arabic section labels: the index number sat on top of the word (margin-right is the wrong side in RTL) */
+html[dir=rtl] body .lab::before{margin-right:0!important;margin-left:10px!important}
 </style></head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"><i class="kc kc1"></i><i class="kc kc2"></i><i class="kc kc3"></i><i class="kc kc4"></i><i class="kc kc5"></i><i class="kc kc6"></i></i></div>
@@ -778,8 +823,8 @@ html[lang=ar] body #brands .bline i{inset-inline-start:0!important;inset-inline-
 </header>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="lletters"><span>K</span><span>A</span><span>V</span><span>O</span></div>
-  <div class="lbar"><i></i></div><b class="lnum" id="lnum" aria-hidden="true">00</b>
+  <div class="lmarkwrap"><svg viewBox="0 0 900 200" role="img" aria-label="KAVO" focusable="false"><g fill="currentColor"><path d="M0 0h43v200H0z"/><path d="M154 0h56L85 101H29z"/><path d="M59 101h58l108 99H167z"/><path d="M351 0 482 200h-51l-84-124-83 124h-51z"/><path d="M411 0h50l84 126L629 0h50L545 200z"/><ellipse cx="777" cy="100" rx="101" ry="78" fill="none" stroke="currentColor" stroke-width="44"/></g></svg></div>
+  <div class="lbar"><i></i></div>
 </div>
 <nav class="srail" aria-label="Sections"><a href="#home" data-s="home"><i></i><span>01</span></a><a href="#about" data-s="about"><i></i><span>02</span></a><a href="#brands" data-s="brands"><i></i><span>03</span></a><a href="#approach" data-s="approach"><i></i><span>04</span></a><a href="#services" data-s="services"><i></i><span>05</span></a><a href="#team" data-s="team"><i></i><span>06</span></a><a href="#contact" data-s="contact"><i></i><span>07</span></a></nav>
 <main id="main" tabindex="-1">
@@ -1130,12 +1175,6 @@ html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,2
 <script id="preview-motion-js">
 (function(){
   var d=document;
-  var n=d.getElementById('lnum'),t0=0;
-  if(n){t0=performance.now();(function tick(){
-    var p=Math.min(1,(performance.now()-t0)/1150);
-    n.textContent=p>=1?'100':('0'+Math.round(p*100)).slice(-2);
-    if(p<1)requestAnimationFrame(tick);
-  })();}
   var rail=[].slice.call(d.querySelectorAll('.srail a')).map(function(a){
     return {a:a,el:d.getElementById(a.getAttribute('href').slice(1))};}).filter(function(o){return o.el});
   function railUpd(){
