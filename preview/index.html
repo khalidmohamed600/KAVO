@@ -624,9 +624,9 @@ html.flat.js body .foot__meta{display:flex;flex-direction:column;gap:5px;text-al
 </style><style id="preview-mobile-motion">
 @media(max-width:900px){
   /* hero tail: shorten the pinned stage and pull About up so no void sits between them */
-  html.flat.js body #home{height:168svh}
-  html.flat.js body #home .fwrap{justify-content:flex-end;padding-bottom:150px;overflow:hidden}
-  html.flat.js body #home .bnames{display:block !important;position:absolute;left:0;right:0;bottom:20px;
+  html.flat.js body #home{height:104svh}
+  html.flat.js body #home .fwrap{justify-content:flex-start;padding-top:calc(var(--hdr,122px) + 24px);padding-bottom:96px;overflow:hidden}
+  html.flat.js body #home .bnames{display:block !important;position:absolute;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));
     margin:0;padding:0 16px;white-space:nowrap;overflow:hidden;
     font:400 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:.6;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
@@ -693,7 +693,7 @@ html body .top .logo svg{display:block;height:17px;width:auto;fill:currentColor;
 @media(min-width:901px){html body .top .logo svg{height:19px}}
 
 /* --- hero: less dead air, more presence --- */
-html.flat.js body .fhero{height:150svh}
+html.flat.js body .fhero{height:118svh}
 html body .fhero .fhead{font-size:clamp(54px,6.4vw,100px);line-height:.9;letter-spacing:-.015em}
 html body .fhero .sub2{max-width:52ch;font-size:16px;opacity:.94}
 html.flat.js body .fhero .fwrap{padding-bottom:calc(var(--g) + 46px)}
@@ -1054,9 +1054,18 @@ html[lang=ar] body #brands .bline i{inset-inline-start:0!important;inset-inline-
 </div></footer>
 <script>(function(){var t=document.documentElement.getAttribute("data-theme"),e=document.querySelector(".cf-turnstile");if(e)e.setAttribute("data-theme",t==="dark"?"dark":(t==="light"?"light":"auto"))})()</script>
 
-<script src="/KAVO/kavo.js?v=67" defer></script>
+<script src="/KAVO/kavo.js?v=68" defer></script>
 <div class="cta" id="cta" aria-hidden="true"><a href="#leadform" tabindex="-1" aria-label="Start your brief"><span data-en="Start your brief" data-ar="ابعت تفاصيل براندك">Start your brief</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg></a></div>
 
+<script>
+/* header height as a variable so the hero copy always starts just under it (Arabic header is taller than English) */
+(function(){var t=document.querySelector('.top'),r=document.documentElement;if(!t)return;
+function set(){var h=t.getBoundingClientRect().height;if(h)r.style.setProperty('--hdr',Math.round(h)+'px')}
+set();addEventListener('resize',set);addEventListener('load',set);setTimeout(set,600);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(set);
+var lg=document.getElementById('lang');if(lg)lg.addEventListener('click',function(){setTimeout(set,80)});
+})();
+</script>
 <script>
 /* v58: hide the floating brief pill while the visitor scrolls down */
 (function(){var c=document.getElementById('cta');if(!c)return;var y=window.pageYOffset||0;
