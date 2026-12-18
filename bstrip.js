@@ -40,3 +40,12 @@
 s.textContent='@media(min-width:761px){html.flat.js body footer .foot__in{grid-template-columns:auto minmax(0,1fr) auto auto}}'
 +'@media(max-width:760px){html.flat.js body footer .foot__in{grid-template-columns:1fr}html.flat.js body footer .foot__soc{justify-self:center;margin-top:2px}}';
 (document.head||document.documentElement).appendChild(s);}catch(e){}})();
+
+/* v61: the brand names were white in both themes. The base rule sets #fff on the card
+   name and the later "readable names" rule (html body #brands .bnm) loses the
+   specificity fight, so in the day theme every name was white on cream. Keep the
+   card in view gold, every other card in ink. */
+(function(){try{var s=document.createElement('style');s.id='brand-name-ink';
+s.textContent='html.flat.js body #brands .bcard .bnm{color:var(--ink)}'
++'html.flat.js body #brands .bcard.on .bnm{color:var(--gold)}';
+(document.head||document.documentElement).appendChild(s);}catch(e){}})();
