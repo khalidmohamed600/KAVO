@@ -33,3 +33,10 @@
     setTimeout(function(){ if(Math.abs(tx()-a)<0.5) drive(); },1300);
   },1500);
 })();
+
+/* footer social icon: keep the 4-column footer row on laptop/tablet and leave the
+   phone footer on its original single-column stack (added with the footer icon). */
+(function(){try{var s=document.createElement('style');s.id='foot-soc-fix';
+s.textContent='@media(min-width:761px){html.flat.js body footer .foot__in{grid-template-columns:auto minmax(0,1fr) auto auto}}'
++'@media(max-width:760px){html.flat.js body footer .foot__soc{justify-self:center;margin-top:2px}}';
+(document.head||document.documentElement).appendChild(s);}catch(e){}})();
