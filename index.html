@@ -2366,16 +2366,25 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
 }
 </style>
 <script id="vcheck">
-/* v89.2 - the link never changes, but a stale copy reloads itself.
+/* v89.4 - the link never changes, but a stale copy reloads itself.
    GitHub Pages serves HTML with a ten-minute cache window, so a plain refresh can hand
    back the old page. This asks version.json (cache-busted, so it is never stale) what the
    newest build is, and when it is newer than the page in hand it reloads once with
-   ?v=<version>, which the browser cannot answer from cache. The applied version is kept
-   per version, not per session, so every later deploy pulls through on a normal refresh
-   too - the visitor is never bounced twice for the same build. */
+   ?v=<version>, which the browser cannot answer from cache. If that reload lands while the
+   new files are still publishing, the old page comes back and the tab would otherwise stay
+   stuck on it for good; so a second attempt is allowed after 45s, and from then on it uses
+   a unique ?b=<time> URL that no cache can answer. */
 (function(){
-  var BUILD="89.3", KEY="kavo-v";
-  function applied(){try{return sessionStorage.getItem(KEY)||""}catch(e){return ""}}
+  var BUILD="89.4", KEY="kavo-v", RETRY=45000;
+  function state(){
+    try{
+      var raw=sessionStorage.getItem(KEY)||"";
+      if(!raw) return {v:"",t:0,n:0};
+      try{var o=JSON.parse(raw); if(o&&o.v) return {v:String(o.v),t:+o.t||0,n:+o.n||0};}catch(e){}
+      return {v:raw,t:0,n:0};
+    }catch(e){return {v:"",t:0,n:0};}
+  }
+  function save(v,n){try{sessionStorage.setItem(KEY,JSON.stringify({v:v,t:Date.now(),n:n}))}catch(e){}}
   function go(){
     try{
       var x=new XMLHttpRequest();
@@ -2386,9 +2395,12 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
           if(x.status!==200) return;
           var d=JSON.parse(x.responseText);
           if(!d||!d.v||d.v===BUILD) return;
-          if(applied()===d.v) return;
-          try{sessionStorage.setItem(KEY,d.v)}catch(e){}
-          location.replace(location.pathname+"?v="+encodeURIComponent(d.v)+location.hash);
+          var s=state();
+          if(s.v===d.v && Date.now()-s.t<RETRY) return;
+          var n=(s.v===d.v)?(s.n+1):1;
+          save(d.v,n);
+          var q=(n>=2)?("b="+Date.now()):("v="+encodeURIComponent(d.v));
+          location.replace(location.pathname+"?"+q+location.hash);
         }catch(e){}
       };
       x.send();
