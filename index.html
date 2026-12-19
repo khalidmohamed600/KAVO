@@ -227,9 +227,7 @@ html.flat.js body #brands .brand .panel .desc{max-width:62ch;font:400 13px/1.6 v
 /* ===== hero ===== */
 html body #home{text-align:start}
 html body #home .sub2{margin:0;max-width:46ch}
-html body #home .eyebrow2{top:calc(var(--g) + 84px)}
-html body #home .cue{bottom:calc(var(--g) + 88px)}
-html body #home .fhead{text-align:start}
+html body #home .eyebrow2{top:calc(var(--g) + 84px)}html body #home .fhead{text-align:start}
 html body .fhero{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:260svh;padding:0 !important;text-align:start;overflow:clip}
 html body .fhero .fwrap{position:sticky;top:0;height:100svh;overflow:hidden;
   padding:0 var(--g) calc(var(--g) + 10px);display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
@@ -249,20 +247,12 @@ html body .fhero .pill2{order:3;align-self:flex-start;margin:6px 0 0;font:500 11
   letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--b1);border-radius:999px;
   padding:12px 18px;color:var(--ink);background:0 0;transition:border-color var(--dur-ui),color var(--dur-ui)}
 html body .fhero .pill2:hover{border-color:var(--gold);color:var(--gold)}
-html body .fhero .bnames{display:none}
-html body .fhero .cue{position:absolute;right:var(--g);bottom:calc(var(--g) + 12px);z-index:2;
-  display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;
-  font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-html body .fhero .cue i{display:block;width:1px;height:18px;background:var(--gold);animation:kcue 2.2s var(--ease) infinite}
-@keyframes kcue{0%,100%{transform:scaleY(.35);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
-@media(max-width:900px){
+html body .fhero .bnames{display:none}@media(max-width:900px){
   html body .fhero{height:200svh}
   html body .fhero .fwrap{padding-bottom:calc(var(--g) + 78px)}
   html body #home .eyebrow2{top:calc(var(--g) + 116px);font-size:10px;max-width:min(62vw,250px)}
   html body .fhero .sub2{font-size:14px;max-width:none}
-  html body .fhero .fhead{padding-right:0;font-size:clamp(30px,7.4vw,44px)}
-  html body .fhero .cue{display:none}
-}
+  html body .fhero .fhead{padding-right:0;font-size:clamp(30px,7.4vw,44px)}}
 
 
 /* section rail */
@@ -637,9 +627,7 @@ html.flat.js body .foot__meta{display:flex;flex-direction:column;gap:5px;text-al
   html.flat.js body #home .bnames .row{display:flex;align-items:center;gap:14px;width:max-content}
   html.flat.js body #home .bnames i{width:3px;height:3px;opacity:.55}
   @media(prefers-reduced-motion:no-preference){html.flat.js body #home .bnames .row{animation:bnam 46s linear infinite}}
-  @media(prefers-reduced-motion:reduce){html.flat.js body #home .bnames .row{animation:none !important;flex-wrap:wrap !important;width:auto !important;justify-content:center;gap:10px 14px}}
-  html.flat.js body #home .cue{display:none !important}
-  html.flat.js body #about .bstick{padding-top:96px}
+  @media(prefers-reduced-motion:reduce){html.flat.js body #home .bnames .row{animation:none !important;flex-wrap:wrap !important;width:auto !important;justify-content:center;gap:10px 14px}}  html.flat.js body #about .bstick{padding-top:96px}
   /* services: each service pins under the header, the next slides over it */
   html.flat.js body #services .pbig{display:block;margin-top:30px}
   html.flat.js body #services .psvc{position:sticky;top:calc(var(--stick,104px) + 12px);display:block;
@@ -685,8 +673,6 @@ html[data-theme=dark] body .skyscrim{position:fixed;left:0;top:0;width:100%;heig
   html.flat.js body #contact .cmeta li{padding:19px 0}
 }
 </style><style>
-/* v59: in Arabic the hero scroll cue sat on top of the copy, so it is hidden there (the hero keeps its CTA and the corner arrow) */
-html[dir=rtl] body .fhero .cue{display:none!important}
 </style>
 <style id="v60-polish">/* ===== v59 · identity + composition pass ===== */
 
@@ -1331,7 +1317,6 @@ html.flat.js body #brands .bcard:not(.open) .bds{display:none!important}
     <h2 class="bigtype fhead" data-en="MADE<br>TO SELL<i>.</i>" data-ar="إعلاناتك<br>لازم <i>تبيع</i>.">MADE<br>TO SELL<i>.</i></h2>
     <p class="sub2" data-en="KAVO runs the ad campaigns of online stores in Egypt: a store just getting going, or one already selling in the market that wants to keep growing. We review your campaigns and your store, then take it from the first ad to the final order: campaigns, creative, websites and moderation." data-ar="KAVO بيدير الحملات الإعلانية لمتاجر الأونلاين في مصر: متجر لسه بيبدأ، أو متجر بيبيع في السوق وعايز يكمّل ويكبر. بنراجع حملاتك ومتجرك، وبنمسك كل حاجة من أول إعلان لحد آخر أوردر: حملات وكرياتيف ومواقع ومودريشن.">KAVO runs the ad campaigns of online stores in Egypt: a store just getting going, or one already selling in the market that wants to keep growing. We review your campaigns and your store, then take it from the first ad to the final order: campaigns, creative, websites and moderation.</p>
     <a class="pill2" href="#brands"><span data-en="See the work" data-ar="شوف الشغل">See the work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="cue" aria-hidden="true"><i></i><span>Scroll</span></p>
     <p class="bnames" aria-hidden="true"><span class="row"><span>Logo Drip</span><i></i><span>Stance Garage</span><i></i><span>Mounjaro</span><i></i><span>Cavelle</span><i></i><span>Amira Clinic</span><i></i><span>Palmettoo</span><i></i><span>VARIENT</span><i></i><span>Sugar Rush</span><i></i><span>Remo Dessert</span><i></i><span>Digest Speed</span><i></i><span>Corsella</span><i></i><span>Logo Drip</span><i></i><span>Stance Garage</span><i></i><span>Mounjaro</span><i></i><span>Cavelle</span><i></i><span>Amira Clinic</span><i></i><span>Palmettoo</span><i></i><span>VARIENT</span><i></i><span>Sugar Rush</span><i></i><span>Remo Dessert</span><i></i><span>Digest Speed</span><i></i><span>Corsella</span><i></i></span></p>
   </div>
 </section>
@@ -2375,7 +2360,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
    stuck on it for good; so a second attempt is allowed after 45s, and from then on it uses
    a unique ?b=<time> URL that no cache can answer. */
 (function(){
-  var BUILD="89.4", KEY="kavo-v", RETRY=45000;
+  var BUILD="89.5", KEY="kavo-v", RETRY=45000;
   function state(){
     try{
       var raw=sessionStorage.getItem(KEY)||"";
@@ -2513,9 +2498,7 @@ html[data-theme=dark].flat body #sky .c{translate:0 calc(var(--kvp,0) * 66vh)}
   html body .fhero .pill2{
     grid-column:2!important;grid-row:3!important;
     justify-self:start!important;align-self:start!important;margin:0!important;
-  }
-  html body .fhero .cue{left:auto!important;right:auto!important;inset-inline-end:var(--g)!important;bottom:calc(var(--g) + 34px)!important}
-  html body .srail{inset-inline-end:14px!important}
+  }  html body .srail{inset-inline-end:14px!important}
 
   /* ---- 3. type scale ---- */
   html body #about h2.r{
@@ -2780,27 +2763,17 @@ html.flat body .fwrap::after{display:none!important}
 })();
 </script>
 <style id="v89-2">
-/* ---- v89.2: the scroll cue belongs to the screen, not to the hero's inner box ----
-   The cue was positioned against .fwrap, which is the content column: 1040px wide and
-   as tall as its own content. So its "bottom" was the bottom of the text block, not the
-   bottom of the window. On a window where the hero's content ran short it ended up
-   floating in the middle of the sky, and on a narrower layout it slid left with the
-   column. The hero wrapper now spans the window (the content still sits on the same
-   column, through padding instead of a max-width) and is exactly one screen tall, so the
-   cue sits a fixed distance above the bottom edge and a fixed distance in from the right
-   edge at any window size. */
+/* ---- v89.2: the hero wrapper spans the window, not the content column ----
+   .fwrap is 1040px wide and as tall as its own content, so anything pinned to its bottom
+   edge moved with the text block. The hero wrapper now spans the window (the content still
+   sits on the same column, through padding instead of a max-width) and is exactly one
+   screen tall at desktop widths. */
 @media (min-width:901px){
   html.flat body .fhero .fwrap{
     width:100%!important;max-width:none!important;
     padding-inline:calc((100% - var(--cw)) / 2)!important;
     height:100svh!important;
-  }
-  html body .fhero .cue{
-    inset-inline-end:var(--g)!important;
-    bottom:calc(var(--g) + 34px)!important;
-    top:auto!important;left:auto!important;
-  }
-}
+  }}
 </style>
 </body>
 
