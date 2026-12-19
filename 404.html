@@ -1230,6 +1230,21 @@ html[data-theme=light].flat body #sky .kc5{left:34%!important;top:82%!important;
 @keyframes kdBR2{0%{transform:translate3d(-6vw,0,0) scaleX(-1)}50%{transform:translate3d(4vw,0,0) scaleX(-1)}100%{transform:translate3d(-6vw,0,0) scaleX(-1)}}
 html body.flat #sky{top:-160px!important;height:calc(100lvh + 160px)!important}
 html.flat.js body .top .theme{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* v85 - day header is glass so no cream band sits on a white sky; brand card rhythm evened out */
+html[data-theme=light].flat body .top{background:rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.12)!important;backdrop-filter:blur(18px) saturate(1.12)!important;
+  border-bottom-color:rgba(20,33,61,.06)!important}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme=light].flat body .top{background:rgba(255,255,255,.74)!important}}
+html.flat.js body #brands .bcard{padding-top:30px!important;padding-bottom:30px!important;overflow:hidden!important}
+html.flat.js body #brands .brow{margin:0!important}
+html.flat.js body #brands .bnm{margin:0!important}
+html.flat.js body #brands .btg{margin:12px 0 0!important}
+html.flat.js body #brands .bstats{margin:12px 0 0!important}
+html.flat.js body #brands .bsince,html.flat.js body #brands .bper{margin:10px 0 0!important}
+html.flat.js body #brands .bds{margin:16px 0 0!important}
+html.flat.js body #brands .bcard:not(.open) .bds{display:none!important}
 </style>
 
 </head>
