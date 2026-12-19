@@ -1050,6 +1050,82 @@ html.flat body .lang:active{transform:scale(.975)}
 }
 
 </style>
+<style id="brand-vert">
+/* v78: the brands section reads as a vertical stack. One block per brand,
+   the mark at its crisp size, the name carrying the block, real figures where
+   the brand's own account has them. No pin, no horizontal track, no counter. */
+html.flat.js body #brands{position:relative!important;left:auto!important;transform:none!important;
+  width:auto!important;height:auto!important;min-height:0!important;
+  padding:118px 0 0!important;overflow:visible!important;background:0 0!important}
+html.flat.js body #brands .bpin{position:static!important;height:auto!important;overflow:visible!important;
+  display:block!important;padding:0!important}
+html.flat.js body #brands .bhead2{display:flex!important;align-items:flex-end;justify-content:space-between;
+  gap:24px;padding:0 var(--g)!important;max-width:1420px;margin:0 auto}
+html.flat.js body #brands .bmeta{display:none!important}
+html.flat.js body #brands .bwrap{display:block!important;overflow:visible!important;margin:0!important;
+  -webkit-mask-image:none!important;mask-image:none!important}
+html.flat.js body #brands .btrack{display:block!important;transform:none!important;padding:0!important;
+  gap:0!important;will-change:auto!important;overflow:visible!important;scroll-snap-type:none!important}
+html.flat.js body #brands .bcard{display:grid!important;grid-template-columns:150px minmax(0,1fr);
+  align-items:start;gap:clamp(24px,4vw,60px);max-width:1420px;margin:0 auto!important;
+  padding:clamp(38px,4.6vw,66px) var(--g)!important;border:0!important;
+  border-top:1px solid var(--b1)!important;border-inline-start:0!important;
+  opacity:1!important;flex:none!important;max-width:none!important;min-height:0!important;
+  justify-content:start!important;background:0 0!important}
+html.flat.js body #brands .brow{display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;gap:16px!important;
+  min-height:0!important;width:auto!important}
+html.flat.js body #brands .bn{font-size:12px!important;letter-spacing:.18em;color:var(--mute)!important;margin:0!important}
+html.flat.js body #brands .brow .bmark[data-mark=logo]{width:96px!important;height:96px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  overflow:visible!important;display:grid!important;place-items:center!important;padding:0!important}
+html.flat.js body #brands .brow .bmark[data-mark=logo] img{width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important}
+html.flat.js body #brands .brow .bmark[data-mark=letter]{width:96px!important;height:96px!important;
+  font-size:34px!important;line-height:1!important;border-radius:0!important;background:transparent!important;
+  border:1px solid var(--b1)!important;box-shadow:none!important;color:var(--mute)!important;
+  display:grid!important;place-items:center!important}
+html.flat.js body #brands .bbody{min-width:0}
+html.flat.js body #brands .bnm{font:500 clamp(32px,3.6vw,56px)/1.02 var(--serif)!important;
+  margin:0!important;letter-spacing:-.022em;color:var(--ink)!important}
+html.flat.js body #brands .bcard.on .bnm{color:var(--ink)!important}
+html.flat.js body #brands .bcard.on .bn{color:var(--gold)!important}
+html.flat.js body #brands .btg{margin:14px 0 0!important;font:400 11px/1.5 var(--sans)!important;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.86}
+html.flat.js body #brands .bsince{margin:10px 0 0!important;font:400 11px/1.4 var(--sans)!important;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+html.flat.js body #brands .bstats{display:flex!important;flex-wrap:wrap;gap:clamp(18px,2.4vw,44px);
+  margin:clamp(18px,2vw,26px) 0 0!important;padding:0!important;list-style:none!important}
+html.flat.js body #brands .bstats li{display:flex;flex-direction:column;gap:7px;margin:0}
+html.flat.js body #brands .bstats b{font:500 clamp(22px,2.2vw,32px)/1 var(--serif);color:var(--ink);
+  letter-spacing:-.01em;font-weight:500}
+html.flat.js body #brands .bstats span{font:400 10.5px/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+html.flat.js body #brands .bstats .bper{flex:1 0 100%;display:block;font:400 11px/1.4 var(--sans);
+  color:var(--mute);opacity:.8;margin-top:-4px}
+html.flat.js body #brands .bds{margin:clamp(16px,1.8vw,24px) 0 0!important;font:400 13px/1.7 var(--sans)!important;
+  color:var(--mute);max-width:62ch}
+html.flat.js body #brands .bfoot{max-width:1420px;margin:0 auto;padding:26px var(--g) 46px!important;
+  border-top:1px solid var(--b1)}
+html.flat.js body #brands .bfoot p{margin:0;font:400 12px/1.6 var(--sans);color:var(--mute);max-width:70ch}
+html.flat.js body #brands .bcue{display:none!important}
+@media(max-width:900px){
+  html.flat.js body #brands{padding:112px 0 0!important}
+  html.flat.js body #brands .bhead2{display:block!important;padding:0 22px!important}
+  html.flat.js body #brands h2{font-size:clamp(30px,9vw,42px)!important}
+  html.flat.js body #brands .bcard{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
+    padding:30px 22px!important}
+  html.flat.js body #brands .brow{flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;width:100%!important}
+  html.flat.js body #brands .brow .bmark[data-mark=logo]{width:64px!important;height:64px!important}
+  html.flat.js body #brands .brow .bmark[data-mark=letter]{width:64px!important;height:64px!important;
+    font-size:24px!important}
+  html.flat.js body #brands .bnm{font-size:clamp(26px,8vw,36px)!important}
+  html.flat.js body #brands .bstats{gap:20px}
+  html.flat.js body #brands .bstats b{font-size:22px}
+  html.flat.js body #brands .bfoot{padding:24px 22px 40px!important}
+}
+</style>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"><i class="kc kc1"></i><i class="kc kc2"></i><i class="kc kc3"></i><i class="kc kc4"></i><i class="kc kc5"></i><i class="kc kc6"></i></i></div>
@@ -1115,101 +1191,118 @@ html.flat body .lang:active{transform:scale(.975)}
         <p class="lab" data-en="Brands" data-ar="البراندات">Brands</p>
         <h2 data-en="Work that sells" data-ar="شغل بيبيع">Work that sells</h2>
       </div>
-      <div class="bmeta">
-        <span class="bcount"><b id="bcur">01</b> / 12</span>
-        <span class="bline" aria-hidden="true"><i id="bfill"></i></span>
-      </div>
     </div>
     <div class="bwrap">
       <div class="btrack" id="btrack">
       <article class="bcard">
-        <span class="bn">01</span>
-        <span class="bmark" aria-hidden="true">S</span>
+        <div class="brow"><span class="bn">01</span><span class="bmark" aria-hidden="true">S</span></div>
+        <div class="bbody">
         <h3 class="bnm">Stance Garage</h3>
         <p class="btg" data-en="Car accessories · Meta and TikTok sales campaigns" data-ar="إكسسوارات سيارات · حملات مبيعات على ميتا وتيك توك">Car accessories · Meta and TikTok sales campaigns</p>
+        <p class="bsince" data-en="Since Nov 2026" data-ar="من نوفمبر 2026">Since Nov 2026</p>
         <p class="bds" data-en="Stance Garage is an Egyptian car-accessories brand, best known for its LED floor mats that light up and change colour from a phone app. KAVO runs its Meta and TikTok sales campaigns: creative testing, the daily budget calls, and following up the store and the orders." data-ar="ستانس جراج براند إكسسوارات سيارات مصري، أشهر حاجة عنده الدواسات الليد اللي بتنوّر وبتغيّر لونها من أبليكيشن على الموبايل. KAVO بيشغّل له حملات مبيعات على ميتا وتيك توك: بنجرّب الكرياتيف، وقرار الميزانية كل يوم، ونتابع المتجر والأوردرات.">Stance Garage is an Egyptian car-accessories brand, best known for its LED floor mats that light up and change colour from a phone app. KAVO runs its Meta and TikTok sales campaigns: creative testing, the daily budget calls, and following up the store and the orders.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">02</span>
-        <span class="bmark" aria-hidden="true">L</span>
+        <div class="brow"><span class="bn">02</span><span class="bmark" aria-hidden="true">L</span></div>
+        <div class="bbody">
         <h3 class="bnm">Logo Drip</h3>
         <p class="btg" data-en="Car accessories · Shopify sales campaigns" data-ar="إكسسوارات سيارات · حملات مبيعات Shopify">Car accessories · Shopify sales campaigns</p>
+        <ul class="bstats"><li><b>169</b><span data-en="orders" data-ar="أوردر">orders</span></li><li><b>8.45x</b><span data-en="sales-to-spend" data-ar="عائد الإنفاق">sales-to-spend</span></li><li class="bper" data-en="1–24 Nov 2026" data-ar="1–24 نوفمبر 2026">1–24 Nov 2026</li></ul>
         <p class="bds" data-en="Logo Drip is a Shopify store selling custom car emblems in three designs, plus wheel center caps. KAVO runs the full funnel: sales campaigns built on creative testing and scaling, backed by traffic, engagement and follower campaigns." data-ar="Logo Drip متجر Shopify بيبيع شعارات سيارات مخصوصة بـ3 تصميمات، وكمان طبّات الجنوط. KAVO بيدير مسار البيع كله: حملات مبيعات بنجرّب فيها الكرياتيف ونكبّر اللي بينجح، ومعاها حملات ترافيك وتفاعل ومتابعين.">Logo Drip is a Shopify store selling custom car emblems in three designs, plus wheel center caps. KAVO runs the full funnel: sales campaigns built on creative testing and scaling, backed by traffic, engagement and follower campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">03</span>
-        <span class="bmark" aria-hidden="true">M</span>
+        <div class="brow"><span class="bn">03</span><span class="bmark" aria-hidden="true">M</span></div>
+        <div class="bbody">
         <h3 class="bnm">Mounjaro</h3>
         <p class="btg" data-en="Health e-commerce · Meta sales campaigns" data-ar="إي كومرس صحة وتخسيس · حملات مبيعات على ميتا">Health e-commerce · Meta sales campaigns</p>
+        <ul class="bstats"><li><b>9.15M EGP</b><span data-en="sales" data-ar="مبيعات">sales</span></li><li><b>1.5M EGP</b><span data-en="ad spend" data-ar="إنفاق إعلاني">ad spend</span></li><li><b>6.1x</b><span data-en="sales-to-spend" data-ar="عائد الإنفاق">sales-to-spend</span></li><li><b>70</b><span data-en="campaigns" data-ar="حملة">campaigns</span></li><li class="bper" data-en="1 Jan – 25 Nov 2026" data-ar="1 يناير – 25 نوفمبر 2026">1 Jan – 25 Nov 2026</li></ul>
         <p class="bds" data-en="Mounjaro is an e-commerce brand in the health and slimming space. KAVO runs its Meta sales campaigns." data-ar="Mounjaro براند إي كومرس في مجال الصحة والتخسيس. KAVO بيشغّل له حملات المبيعات على ميتا.">Mounjaro is an e-commerce brand in the health and slimming space. KAVO runs its Meta sales campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">04</span>
-        <span class="bmark" aria-hidden="true">C</span>
+        <div class="brow"><span class="bn">04</span><span class="bmark" aria-hidden="true">C</span></div>
+        <div class="bbody">
         <h3 class="bnm">Cavelle</h3>
         <p class="btg" data-en="Bags · Meta messaging and e-commerce" data-ar="براند شنط · رسائل على ميتا وإي كومرس">Bags · Meta messaging and e-commerce</p>
         <p class="bds" data-en="Cavelle is a bags brand. KAVO runs Meta messaging campaigns to bring in qualified conversations from interested buyers, and is working on its e-commerce side." data-ar="Cavelle براند شنط. KAVO بيشغّل له حملات رسائل على ميتا بتجيب محادثات جدّية من ناس عايزة تشتري، وشغالين كمان على جزء الإي كومرس بتاعه.">Cavelle is a bags brand. KAVO runs Meta messaging campaigns to bring in qualified conversations from interested buyers, and is working on its e-commerce side.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">05</span>
-        <span class="bmark" aria-hidden="true">A</span>
+        <div class="brow"><span class="bn">05</span><span class="bmark" aria-hidden="true">A</span></div>
+        <div class="bbody">
         <h3 class="bnm">Amira Clinic</h3>
         <p class="btg" data-en="Laser and cosmetic clinics · Meta messaging campaigns" data-ar="عيادات ليزر وتجميل · حملات رسائل على ميتا">Laser and cosmetic clinics · Meta messaging campaigns</p>
+        <ul class="bstats"><li><b>2,176</b><span data-en="conversations" data-ar="محادثة">conversations</span></li><li><b>~3 EGP</b><span data-en="per message" data-ar="للرسالة">per message</span></li><li class="bper" data-en="31 Aug – 29 Sep 2026" data-ar="31 أغسطس – 29 سبتمبر 2026">31 Aug – 29 Sep 2026</li></ul>
         <p class="bds" data-en="Amira Clinic offers laser and cosmetic treatments. KAVO runs Meta messaging campaigns that bring in conversations from people interested in the treatments." data-ar="عيادة أميرة بتقدم ليزر وتجميل. KAVO بيشغّل لها حملات رسائل على ميتا بتجيب محادثات من ناس مهتمة بالخدمات.">Amira Clinic offers laser and cosmetic treatments. KAVO runs Meta messaging campaigns that bring in conversations from people interested in the treatments.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">06</span>
-        <span class="bmark" aria-hidden="true">P</span>
+        <div class="brow"><span class="bn">06</span><span class="bmark" aria-hidden="true">P</span></div>
+        <div class="bbody">
         <h3 class="bnm">Palmettoo</h3>
         <p class="btg" data-en="Health and wellness e-commerce · Meta sales campaigns" data-ar="إي كومرس صحة وعافية · حملات مبيعات على ميتا">Health and wellness e-commerce · Meta sales campaigns</p>
+        <ul class="bstats"><li><b>8.61x</b><span data-en="sales-to-spend" data-ar="عائد الإنفاق">sales-to-spend</span></li></ul>
         <p class="bds" data-en="Palmettoo is an e-commerce product in the health and wellness category. KAVO runs Meta sales campaigns." data-ar="Palmettoo منتج إي كومرس في مجال صحة وعافية. KAVO بيشغّل له حملات مبيعات على ميتا.">Palmettoo is an e-commerce product in the health and wellness category. KAVO runs Meta sales campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">07</span>
-        <span class="bmark" aria-hidden="true">V</span>
+        <div class="brow"><span class="bn">07</span><span class="bmark" aria-hidden="true">V</span></div>
+        <div class="bbody">
         <h3 class="bnm">VARIENT</h3>
         <p class="btg" data-en="E-commerce · Meta sales campaigns" data-ar="إي كومرس · حملات مبيعات على ميتا">E-commerce · Meta sales campaigns</p>
         <p class="bds" data-en="VARIENT is an e-commerce brand. KAVO runs its Meta sales campaigns." data-ar="VARIENT براند إي كومرس. KAVO بيشغّل له حملات المبيعات على ميتا.">VARIENT is an e-commerce brand. KAVO runs its Meta sales campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">08</span>
-        <span class="bmark" aria-hidden="true">S</span>
+        <div class="brow"><span class="bn">08</span><span class="bmark" aria-hidden="true">S</span></div>
+        <div class="bbody">
         <h3 class="bnm">Sugar Rush</h3>
         <p class="btg" data-en="Sweets shop · Meta messaging campaigns" data-ar="محل حلويات · حملات رسائل على ميتا">Sweets shop · Meta messaging campaigns</p>
+        <p class="bsince" data-en="Since Nov 2026" data-ar="من نوفمبر 2026">Since Nov 2026</p>
         <p class="bds" data-en="Sugar Rush is a sweets shop selling imported sweets at wholesale prices. KAVO runs its Meta messaging campaigns, bringing in customer conversations for the shop." data-ar="شوجر راش محل حلويات بيبيع حلويات مستوردة بسعر الجملة. KAVO بيشغّل له حملات رسائل على ميتا بتجيب عملاء للمحل.">Sugar Rush is a sweets shop selling imported sweets at wholesale prices. KAVO runs its Meta messaging campaigns, bringing in customer conversations for the shop.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">09</span>
-        <span class="bmark" aria-hidden="true">R</span>
+        <div class="brow"><span class="bn">09</span><span class="bmark" aria-hidden="true">R</span></div>
+        <div class="bbody">
         <h3 class="bnm">Remo Dessert</h3>
         <p class="btg" data-en="Online desserts · Meta messaging campaigns" data-ar="حلويات أونلاين · حملات رسائل على ميتا">Online desserts · Meta messaging campaigns</p>
+        <p class="bsince" data-en="Since Nov 2026" data-ar="من نوفمبر 2026">Since Nov 2026</p>
         <p class="bds" data-en="Remo Dessert is an online desserts brand, making cupcakes and more to order. KAVO runs its Meta messaging campaigns." data-ar="ريمو ديزيرت براند حلويات أونلاين بيعمل كب كيك وحلويات بالطلب. KAVO بيشغّل له حملات رسائل على ميتا.">Remo Dessert is an online desserts brand, making cupcakes and more to order. KAVO runs its Meta messaging campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">10</span>
-        <span class="bmark" aria-hidden="true">D</span>
+        <div class="brow"><span class="bn">10</span><span class="bmark" aria-hidden="true">D</span></div>
+        <div class="bbody">
         <h3 class="bnm">Digest Speed</h3>
         <p class="btg" data-en="Health e-commerce · Meta sales campaigns" data-ar="إي كومرس صحة وتخسيس · حملات مبيعات على ميتا">Health e-commerce · Meta sales campaigns</p>
+        <ul class="bstats"><li><b>4,246</b><span data-en="purchases" data-ar="عملية شراء">purchases</span></li><li><b>4.69x</b><span data-en="sales-to-spend" data-ar="عائد الإنفاق">sales-to-spend</span></li><li><b>1,939,633</b><span data-en="reach" data-ar="وصول">reach</span></li></ul>
         <p class="bds" data-en="Digest Speed is a digestion and weight-management product sold online. KAVO runs its Meta sales campaigns." data-ar="دايجست سبيد منتج للهضم والتخسيس بيتباع أونلاين. KAVO بيشغّل له حملات مبيعات على ميتا.">Digest Speed is a digestion and weight-management product sold online. KAVO runs its Meta sales campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">11</span>
-        <span class="bmark" aria-hidden="true">C</span>
+        <div class="brow"><span class="bn">11</span><span class="bmark" aria-hidden="true">C</span></div>
+        <div class="bbody">
         <h3 class="bnm">Corsella</h3>
         <p class="btg" data-en="Health e-commerce · Meta sales campaigns" data-ar="إي كومرس صحة وتخسيس · حملات مبيعات على ميتا">Health e-commerce · Meta sales campaigns</p>
+        <ul class="bstats"><li><b>114,680</b><span data-en="reach" data-ar="وصول">reach</span></li><li><b>4.53x</b><span data-en="avg sales-to-spend" data-ar="متوسط عائد الإنفاق">avg sales-to-spend</span></li><li class="bper" data-en="Nov 2026" data-ar="نوفمبر 2026">Nov 2026</li></ul>
         <p class="bds" data-en="Corsella is a health and weight-management e-commerce brand. KAVO runs its Meta sales campaigns." data-ar="كورسيلا براند إي كومرس لمنتجات الصحة والتخسيس. KAVO بيشغّل له حملات مبيعات على ميتا.">Corsella is a health and weight-management e-commerce brand. KAVO runs its Meta sales campaigns.</p>
+        </div>
       </article>
       <article class="bcard">
-        <span class="bn">12</span>
-        <span class="bmark" aria-hidden="true">H</span>
+        <div class="brow"><span class="bn">12</span><span class="bmark" aria-hidden="true">H</span></div>
+        <div class="bbody">
         <h3 class="bnm">Hassaan Perfumes</h3>
         <p class="btg" data-en="PERFUMES · META SALES CAMPAIGNS" data-ar="عطور · حملات مبيعات على ميتا">PERFUMES · META SALES CAMPAIGNS</p>
+        <p class="bsince" data-en="Since Dec 2026" data-ar="من ديسمبر 2026">Since Dec 2026</p>
         <p class="bds" data-en="Hassaan Perfumes is an Egyptian perfume brand. KAVO runs its Meta sales campaigns." data-ar="حسان للعطور براند عطور مصري. KAVO بيشغّل له حملات مبيعات على ميتا.">Hassaan Perfumes is an Egyptian perfume brand. KAVO runs its Meta sales campaigns.</p>
+        </div>
       </article>
       </div>
     </div>
-    <p class="bcue" aria-hidden="true"><span>&rarr;</span> <em data-en="Swipe for the rest" data-ar="اسحب لتشوف الباقي">Swipe for the rest</em></p>
-    <div class="bfoot"><p data-en="Every figure behind these brands is the brand's own, so we go through it with you in person." data-ar="كل رقم ورا البراندات دي ملك البراند نفسه، فبنراجعه معاك في لقاء.">Every figure behind these brands is the brand's own, so we go through it with you in person.</p></div>
+    <div class="bfoot"><p data-en="Every figure here comes from the brand's own ad account. We go through them with you in person." data-ar="كل رقم هنا من حساب الإعلانات بتاع البراند نفسه، وهنعدي عليها معاك واحدة واحدة.">Every figure here comes from the brand's own ad account. We go through them with you in person.</p></div>
   </div>
 </section>
 
@@ -1524,49 +1617,10 @@ html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,2
 })();
 </script>
 
-<script id="br-motion-js">
+<script id="br-vert-js">
 (function(){
-  var sec=document.getElementById('brands'); if(!sec) return;
-  var track=document.getElementById('btrack'); if(!track) return;
-  var cards=[].slice.call(track.querySelectorAll('.bcard'));
-  var cur=document.getElementById('bcur'), fill=document.getElementById('bfill');
-  var mq=window.matchMedia('(min-width:901px)');
-  var pad=function(n){return (n<10?'0':'')+n;};
-  function pitch(){return cards.length>1 ? (cards[1].offsetLeft - cards[0].offsetLeft) : 0;}
-  var last=-1;
-  function setIdx(i){
-    if(i===last) return; last=i;
-    cards.forEach(function(c,k){c.classList.toggle('on',k===i);});
-    if(cur) cur.textContent=pad(i+1);
-    if(fill) fill.style.width=((i+1)/cards.length*100).toFixed(2)+'%';
-  }
-  function desktop(){
-    var r=sec.getBoundingClientRect();
-    var span=sec.offsetHeight - window.innerHeight;
-    var p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
-    var f=p*(cards.length-1);
-    track.style.transform='translate3d('+(-(f*pitch())).toFixed(1)+'px,0,0)';
-    setIdx(Math.round(f));
-  }
-  function phone(){
-    track.style.transform='';
-    var mid=track.scrollLeft + track.clientWidth/2, best=0, bd=1e9;
-    for(var k=0;k<cards.length;k++){
-      var c=cards[k];
-      var x=c.offsetLeft + c.offsetWidth/2;
-      var d=Math.abs(x-mid);
-      if(d<bd){bd=d;best=k;}
-    }
-    setIdx(best);
-  }
-  var raf=0;
-  function upd(){raf=0; if(mq.matches) desktop(); else phone();}
-  function onScroll(){if(!raf) raf=requestAnimationFrame(upd);}
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  track.addEventListener('scroll',onScroll,{passive:true});
-  if(mq.addEventListener) mq.addEventListener('change',onScroll);
-  setIdx(0); upd();
+  var cards=[].slice.call(document.querySelectorAll('#brands .bcard'));
+  for(var i=0;i<cards.length;i++) cards[i].classList.add('on');
 })();
 </script>
 <script id="preview-mobile-motion-js">
@@ -1875,12 +1929,8 @@ html[data-theme=light].flat .wordmark::after{text-shadow:0 0 14px rgba(255,255,2
     });
 
     /* brand cards: the strip brings its contents in as the section arrives */
-    var strip = d.querySelector('#brands .bwrap') || d.querySelector('#brands');
-    if (strip) {
-      strip.__cards = [].slice.call(d.querySelectorAll('#brands .bcard'));
-      strip.__rearm = true;
-      io.observe(strip);
-    }
+    var bcards = [].slice.call(d.querySelectorAll('#brands .bcard'));
+    bcards.forEach(function (c) { c.__rearm = true; io.observe(c); });
   }
 
   /* nothing may stay hidden: a light sweep catches anything the
