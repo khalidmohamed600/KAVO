@@ -2321,7 +2321,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
 }
 </style>
 <script id="vcheck">
-/* v89.1 - the link never changes, but a stale copy reloads itself.
+/* v89.2 - the link never changes, but a stale copy reloads itself.
    GitHub Pages serves HTML with a ten-minute cache window, so a plain refresh can hand
    back the old page. This asks version.json (cache-busted, so it is never stale) what the
    newest build is, and when it is newer than the page in hand it reloads once with
@@ -2329,7 +2329,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
    per version, not per session, so every later deploy pulls through on a normal refresh
    too - the visitor is never bounced twice for the same build. */
 (function(){
-  var BUILD="89.1", KEY="kavo-v";
+  var BUILD="89.2", KEY="kavo-v";
   function applied(){try{return sessionStorage.getItem(KEY)||""}catch(e){return ""}}
   function go(){
     try{
@@ -2722,6 +2722,29 @@ html.flat body .fwrap::after{display:none!important}
   });
 })();
 </script>
+<style id="v89-2">
+/* ---- v89.2: the scroll cue belongs to the screen, not to the hero's inner box ----
+   The cue was positioned against .fwrap, which is the content column: 1040px wide and
+   as tall as its own content. So its "bottom" was the bottom of the text block, not the
+   bottom of the window. On a window where the hero's content ran short it ended up
+   floating in the middle of the sky, and on a narrower layout it slid left with the
+   column. The hero wrapper now spans the window (the content still sits on the same
+   column, through padding instead of a max-width) and is exactly one screen tall, so the
+   cue sits a fixed distance above the bottom edge and a fixed distance in from the right
+   edge at any window size. */
+@media (min-width:901px){
+  html.flat body .fhero .fwrap{
+    width:100%!important;max-width:none!important;
+    padding-inline:calc((100% - var(--cw)) / 2)!important;
+    height:100svh!important;
+  }
+  html body .fhero .cue{
+    inset-inline-end:var(--g)!important;
+    bottom:calc(var(--g) + 34px)!important;
+    top:auto!important;left:auto!important;
+  }
+}
+</style>
 </body>
 
       </html>
