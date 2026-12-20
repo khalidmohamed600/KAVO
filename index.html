@@ -65,15 +65,18 @@ html[data-theme=light] .desc,html[data-theme=light] .tg,html[data-theme=light] .
 #cta.down{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 /* the floating brief is docked in the right margin, outside the 1040px content column, and only shows where that margin exists */
 .cta{display:none}
+/* v89.7: the floating brief always carries its words on desktop. A bare circle holding
+   only a down arrow reads as the scroll cue that was removed, so the label shows from
+   1200px up, with the pill tightened at the narrower widths where the right margin is thin. */
 @media(min-width:1200px){
   .cta{display:flex;justify-content:flex-end;left:auto;right:0;padding-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-  .cta a{width:54px;height:54px;min-height:0;padding:0;border-radius:50%;justify-content:center}
-  .cta a span{display:none}
-  .cta a svg{width:20px;height:20px}
+  .cta a{width:auto;height:auto;min-height:42px;padding:10px 14px;border-radius:999px;justify-content:center;font-size:13px;gap:8px}
+  .cta a span{display:inline}
+  .cta a svg{width:16px;height:16px}
 }
 @media(min-width:1440px){
-  .cta a{width:auto;height:auto;min-height:46px;padding:13px 20px;border-radius:999px}
-  .cta a span{display:inline}
+  .cta a{min-height:46px;padding:13px 20px;font-size:15px;gap:10px}
+  .cta a svg{width:20px;height:20px}
 }
 /* phones: nav row in the header, smaller pill */
 @media(max-width:760px){
@@ -2365,7 +2368,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
    stuck on it for good; so a second attempt is allowed after 45s, and from then on it uses
    a unique ?b=<time> URL that no cache can answer. */
 (function(){
-  var BUILD="89.6", KEY="kavo-v", RETRY=45000;
+  var BUILD="89.7", KEY="kavo-v", RETRY=45000;
   function state(){
     try{
       var raw=sessionStorage.getItem(KEY)||"";
