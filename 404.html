@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="KAVO">
 <meta property="og:title" content="KAVO استوديو إعلانات أداء">
 <meta property="og:description" content="كافو بتدير إعلانات المتاجر الأونلاين في مصر من أول إعلان لحد آخر أوردر">
-<meta property="og:url" content="https://khalidmohamed600.github.io/KAVO/?c=90.1">
+<meta property="og:url" content="https://khalidmohamed600.github.io/KAVO/?c=90.2">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://khalidmohamed600.github.io/KAVO/assets/og-kavo-card.png">
@@ -842,12 +842,12 @@ html.flat.js body .foot__in{grid-template-columns:auto minmax(0,1fr) auto auto}
 .foot__soc:hover,.foot__soc:focus-visible{opacity:1;color:var(--gold);border-color:var(--gold2);background-color:rgba(176,143,69,.10)}
 .foot__soc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ===== footer social: solid brand disc (replaces the earlier outline override) ===== */
-html body .foot__soc{--soc:#1877F2;opacity:1;color:#fff;border-color:transparent;background:var(--soc);
+html body .foot__soc{--soc:#1877F2;--soc-edge:#e6f1f9;opacity:1;color:#fff;border-color:var(--soc-edge);background:var(--soc);background-clip:padding-box;
   background-image:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 60%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 4px rgba(12,24,44,.16),0 8px 16px -10px rgba(12,24,44,.55);
   transition:box-shadow .3s ease,transform .3s ease}
 html body .foot__soc svg{width:22px;height:22px;fill:currentColor}
-html[data-theme=dark] body .foot__soc{background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,0) 58%);
+html[data-theme=dark] body .foot__soc{--soc-edge:#060a16;background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,0) 58%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 6px 14px -10px rgba(0,0,0,.70)}
 html body .foot__soc:hover,html body .foot__soc:focus-visible{transform:translateY(-1px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 0 0 1.5px var(--gold2),0 8px 18px -10px rgba(12,24,44,.55)}
@@ -855,7 +855,7 @@ html[data-theme=dark] body .foot__soc:hover,html[data-theme=dark] body .foot__so
   box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 1.5px var(--gold2),0 8px 18px -10px rgba(0,0,0,.70)}
 html body .foot__soc:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 /* brand disc: the fill and glyph stay Facebook blue in every state; only ring, lift and shadow react */
-html body .foot__soc:hover,html body .foot__soc:focus,html body .foot__soc:focus-visible,html body .foot__soc:active,html body .foot__soc:visited{color:#fff;background-color:var(--soc);border-color:transparent}
+html body .foot__soc:hover,html body .foot__soc:focus,html body .foot__soc:focus-visible,html body .foot__soc:active,html body .foot__soc:visited{color:#fff;background-color:var(--soc);border-color:var(--soc-edge)}
 @media(max-width:760px){html body .foot__soc{width:48px;height:48px}html body .foot__soc svg{width:24px;height:24px}}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* ===== v89.8: a second social disc, same size and spacing as the first ===== */
@@ -2374,7 +2374,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
    stuck on it for good; so a second attempt is allowed after 45s, and from then on it uses
    a unique ?b=<time> URL that no cache can answer. */
 (function(){
-  var BUILD="90.1", KEY="kavo-v", RETRY=45000;
+  var BUILD="90.2", KEY="kavo-v", RETRY=45000;
   function state(){
     try{
       var raw=sessionStorage.getItem(KEY)||"";
