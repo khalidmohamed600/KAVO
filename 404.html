@@ -820,6 +820,11 @@ html[dir=rtl] body .lab::before{margin-right:0!important;margin-left:10px!import
   html[dir=rtl].flat.js body #brands .btrack{padding-left:0;padding-right:12vw}
   html[dir=rtl].flat.js body #brands .bcard{border-left:0;border-right:1px solid var(--b1)}
 }
+/* ===== v89.6: the services index marker must sit on the reading edge =====
+   li.on paints its marker with an inset shadow on the physical left. The Arabic list is
+   right-aligned, so the gold bar landed at the far left edge of the stage, ~1200px from
+   the item it marks. Same marker, mirrored for RTL only. */
+html[dir=rtl].flat.js body #services .pidx li.on{box-shadow:inset -2px 0 0 var(--gold)}
 /* ===== audit fix 2: Arabic display type needs real line-height =====
    the display shorthands set .94-.98, which makes Arabic lines collide */
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .fh,html[lang=ar] .bigtype,html[lang=ar] .abig{line-height:1.3!important}
@@ -2360,7 +2365,7 @@ html[data-theme=light].flat body #sky .kc{filter:brightness(.7) saturate(1.03) d
    stuck on it for good; so a second attempt is allowed after 45s, and from then on it uses
    a unique ?b=<time> URL that no cache can answer. */
 (function(){
-  var BUILD="89.5", KEY="kavo-v", RETRY=45000;
+  var BUILD="89.6", KEY="kavo-v", RETRY=45000;
   function state(){
     try{
       var raw=sessionStorage.getItem(KEY)||"";
